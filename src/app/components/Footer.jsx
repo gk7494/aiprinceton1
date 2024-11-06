@@ -139,7 +139,7 @@ const Footer = () => {
               <h3 className="text-2xl font-bold text-princeton-orange mb-4">AI@Princeton</h3>
             </Link>
             <p className="text-gray-400 text-sm">
-              Advancing artificial intelligence research and education at Princeton University
+              Advancing artificial intelligence conversation and education at Princeton University
             </p>
           </div>
 
