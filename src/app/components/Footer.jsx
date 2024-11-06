@@ -51,52 +51,82 @@ const Footer = () => {
     <footer className="relative overflow-hidden">
       {/* Enhanced Gradient Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-black via-[#1a1a2e] to-[#16213e]">
-        {/* Radial Gradient Overlay */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,#F58025_0%,transparent_25%)] opacity-10"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,#1a1a2e_0%,transparent_25%)] opacity-20"></div>
+        {/* Radial Gradient Overlay - Increased opacity */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,#F58025_0%,transparent_35%)] opacity-20"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,#F58025_0%,transparent_35%)] opacity-15"></div>
         
-        {/* Neural Network Pattern */}
+        {/* Neural Network Pattern - Increased contrast */}
         <div className="absolute inset-0" 
           style={{
             backgroundImage: `
-              radial-gradient(circle at 20px 20px, rgba(245, 128, 37, 0.1) 2px, transparent 0),
-              radial-gradient(circle at 40px 70px, rgba(245, 128, 37, 0.1) 2px, transparent 0),
-              radial-gradient(circle at 80px 120px, rgba(245, 128, 37, 0.1) 2px, transparent 0),
-              radial-gradient(circle at 120px 40px, rgba(245, 128, 37, 0.1) 2px, transparent 0)
+              radial-gradient(circle at 20px 20px, rgba(245, 128, 37, 0.2) 3px, transparent 0),
+              radial-gradient(circle at 40px 70px, rgba(245, 128, 37, 0.15) 3px, transparent 0),
+              radial-gradient(circle at 80px 120px, rgba(245, 128, 37, 0.2) 3px, transparent 0),
+              radial-gradient(circle at 120px 40px, rgba(245, 128, 37, 0.15) 3px, transparent 0)
             `,
-            backgroundSize: '140px 140px',
+            backgroundSize: '120px 120px',
+            animation: 'patternShift 20s ease infinite',
           }}
         ></div>
 
-        {/* Animated Gradient Lines */}
-        <div className="absolute inset-0 opacity-20"
+        {/* Enhanced Grid Lines */}
+        <div className="absolute inset-0 opacity-30"
+          style={{
+            background: `
+              linear-gradient(90deg, 
+                transparent 24%, 
+                rgba(245, 128, 37, 0.2) 25%, 
+                rgba(245, 128, 37, 0.2) 26%, 
+                transparent 27%, 
+                transparent 74%,
+                rgba(245, 128, 37, 0.2) 75%,
+                rgba(245, 128, 37, 0.2) 76%,
+                transparent 77%
+              ),
+              linear-gradient(0deg, 
+                transparent 24%, 
+                rgba(245, 128, 37, 0.2) 25%, 
+                rgba(245, 128, 37, 0.2) 26%, 
+                transparent 27%, 
+                transparent 74%,
+                rgba(245, 128, 37, 0.2) 75%,
+                rgba(245, 128, 37, 0.2) 76%,
+                transparent 77%
+              )
+            `,
+            backgroundSize: '50px 50px',
+          }}
+        ></div>
+
+        {/* Diagonal Lines - Added for more depth */}
+        <div className="absolute inset-0 opacity-25"
           style={{
             background: `
               linear-gradient(45deg, 
                 transparent 45%, 
-                rgba(245, 128, 37, 0.1) 49%, 
-                rgba(245, 128, 37, 0.1) 51%, 
+                rgba(245, 128, 37, 0.3) 49%, 
+                rgba(245, 128, 37, 0.3) 51%, 
                 transparent 55%
               ),
               linear-gradient(-45deg, 
                 transparent 45%, 
-                rgba(245, 128, 37, 0.1) 49%, 
-                rgba(245, 128, 37, 0.1) 51%, 
+                rgba(245, 128, 37, 0.3) 49%, 
+                rgba(245, 128, 37, 0.3) 51%, 
                 transparent 55%
               )
             `,
-            backgroundSize: '60px 60px',
+            backgroundSize: '30px 30px',
           }}
         ></div>
       </div>
 
-      {/* AI/ML Symbols with Blur Effect */}
+      {/* AI/ML Symbols with increased visibility */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-10 left-10 text-6xl opacity-5 blur-sm">⚛️</div>
-        <div className="absolute top-20 right-20 text-5xl opacity-5 blur-sm">🤖</div>
-        <div className="absolute bottom-10 left-1/4 text-4xl opacity-5 blur-sm">🧠</div>
-        <div className="absolute top-1/3 right-1/3 text-5xl opacity-5 blur-sm">📊</div>
-        <div className="absolute bottom-20 right-10 text-6xl opacity-5 blur-sm">💻</div>
+        <div className="absolute top-10 left-10 text-6xl opacity-10 blur-[2px]">⚛️</div>
+        <div className="absolute top-20 right-20 text-5xl opacity-10 blur-[2px]"></div>
+        <div className="absolute bottom-10 left-1/4 text-4xl opacity-10 blur-[2px]"></div>
+        <div className="absolute top-1/3 right-1/3 text-5xl opacity-10 blur-[2px]"></div>
+        <div className="absolute bottom-20 right-10 text-6xl opacity-10 blur-[2px]"></div>
       </div>
 
       {/* Main Content */}
