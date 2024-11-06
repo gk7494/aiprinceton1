@@ -1,156 +1,165 @@
-import Image from "next/image";
-import Footer from "./components/Footer";
-
+import Image from 'next/image';
+import Link from 'next/link';
+import Footer from './components/Footer';
 
 export default function Home() {
-  const princetonOrange = "#F58025";
-  const princetonBlack = "#000000";
+  const newsItems = [
+    {
+      author: "Team Member 1",
+      title: "Prof. Ellen Zhong Talk: Cutting Edge Research in ML x Structural Biology",
+      date: "10/4/2024",
+      preview: "Al@Princeton is thrilled to invite Professor Ellen Zhong to talk about her exciting current research on the intersection of ML and Structural Biology.",
+      slug: "ellen-zhong-talk"
+    },
+    {
+      author: "Team Member 2",
+      title: "Method Discovered to Jailbreak GPT4 and Bypass its Filters-by our own Benjamin Lemkin &apos;26",
+      date: "3/29/2024",
+      preview: "Hope everybody&apos;s had a great first week back from spring break! This Friday, we&apos;re excited to announce a very cool presentation—our very own Benjamin Lemkin (26&apos;) has discovered a clever methodology to jailbreak and circumvent the safety filters of GPT4!",
+      slug: "gpt4-jailbreak"
+    },
+    // Add other news items...
+  ];
 
   return (
-    <div className="min-h-screen">
+    <main className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-screen flex items-center justify-center bg-black">
-        <div className="absolute inset-0 opacity-50">
-          <Image
-            src="/princeton-campus.jpg" // Add an image of Princeton's campus
-            alt="Princeton Campus"
-            fill
-            className="object-cover"
-          />
-        </div>
-        <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-6">
-          <h1 className="text-6xl font-bold mb-6">AI@Princeton</h1>
-          <p className="text-xl mb-8">
-            Advancing artificial intelligence research and education at Princeton University
-          </p>
-          <a 
-            href="#about"
-            className={`bg-[${princetonOrange}] text-white px-8 py-3 rounded-full hover:bg-opacity-90 transition-all`}
-          >
-            Learn More
-          </a>
+      <section className="bg-princeton-orange text-white py-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <h1 className="text-5xl font-bold mb-6">AI@Princeton</h1>
+          <p className="text-xl">Advancing artificial intelligence research and education</p>
         </div>
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className={`text-4xl font-bold mb-12 text-[${princetonOrange}]`}>Who We Are</h2>
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <p className="text-lg mb-6">
-                AI@Princeton is an undergraduate-led student community at Princeton University 
-                that focuses on research and engineering developments in Artificial Intelligence. 
-                Our aim is to create a place to expose Princeton undergrads to the fast growing 
-                field of AI in an accessible way outside of the classroom.
-              </p>
-              <p className="text-lg">
-                We host weekly meetings (with refreshments of course) where students present 
-                recent developments and research in AI that they find interesting.
-              </p>
-            </div>
-            <div className="relative h-[400px]">
-              <Image
-                src="/ai-meeting.jpg" // Add an image of students meeting
-                alt="AI@Princeton Meeting"
-                fill
-                className="object-cover rounded-lg shadow-xl"
-              />
-            </div>
-          </div>
+      <section className="py-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold mb-8">Who We Are</h2>
+          <p className="text-lg mb-8">
+            AI@Princeton is an undergraduate-led student community at Princeton University that focuses on research 
+            and engineering developments in Artificial Intelligence. Our aim is to create a place to expose Princeton 
+            undergrads to the fast growing field of AI in an accessible way outside of the classroom.
+          </p>
+          <Link 
+            href="/about" 
+            className="text-princeton-orange hover:text-princeton-orange-dark"
+          >
+            Learn more about us →
+          </Link>
         </div>
       </section>
 
-      {/* Latest Updates Section */}
-      <section className={`py-20 bg-[${princetonBlack}] text-white`}>
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-4xl font-bold mb-12">Latest Updates</h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Featured Update */}
-            <div className={`bg-[${princetonOrange}] p-8 rounded-lg`}>
-              <h3 className="text-2xl font-bold mb-4">
-                Prof. Ellen Zhong Talk: ML x Structural Biology
-              </h3>
-              <p className="mb-4">
-                Join us for an exciting talk about cutting-edge research in ML and Structural Biology.
-              </p>
-              <a href="/news" className="text-white font-bold hover:underline">
-                Read More →
-              </a>
-            </div>
-            {/* Recent Events */}
-            <div className="space-y-6">
-              <div className="bg-white/10 p-6 rounded-lg">
-                <h3 className="text-xl font-bold mb-2">GPT4 Research Breakthrough</h3>
-                <p>Benjamin Lemkin &apos;26 presents his discoveries...</p>
-              </div>
-              <div className="bg-white/10 p-6 rounded-lg">
-                <h3 className="text-xl font-bold mb-2">Friday Presentation</h3>
-                <p>Learn about machine learning experiences...</p>
-              </div>
-            </div>
-          </div>
+      {/* What We Do Section */}
+      <section className="bg-gray-50 py-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold mb-8">What We Do</h2>
+          <p className="text-lg mb-8">
+            We host weekly meetings (with refreshments of course) where students present recent developments 
+            and research in AI that they find interesting. Past topics include diffusion models, semantic 
+            segmentation, deep learning applications in physics, LangChain, etc.
+          </p>
+          <Link 
+            href="/presentations" 
+            className="text-princeton-orange hover:text-princeton-orange-dark"
+          >
+            View past presentations →
+          </Link>
         </div>
       </section>
 
       {/* AI Tiger Trek Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className={`text-4xl font-bold mb-12 text-[${princetonOrange}]`}>AI Tiger Trek</h2>
-          <div className="grid md:grid-cols-2 gap-12">
-            <div>
-              <p className="text-lg mb-6">
-                Princeton&apos;s AI TigerTrek is a collaboration bringing students to meet leaders 
-                in artificial intelligence across Silicon Valley.
-              </p>
-              <div className="grid grid-cols-2 gap-4 mb-6">
-                <div className="text-center p-4 bg-gray-100 rounded-lg">
-                  <span className="text-3xl font-bold block">12</span>
-                  <span className="text-sm">Selected Students</span>
-                </div>
-                <div className="text-center p-4 bg-gray-100 rounded-lg">
-                  <span className="text-3xl font-bold block">150+</span>
-                  <span className="text-sm">Applicants</span>
-                </div>
-              </div>
-              <a 
-                href="/aitt" 
-                className={`inline-block bg-[${princetonBlack}] text-white px-6 py-3 rounded-full hover:bg-opacity-90`}
+      <section className="py-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold mb-8">AI Tiger Trek</h2>
+          <p className="text-lg mb-8">
+            Princeton&apos;s AI TigerTrek is a collaboration between AI@Princeton and the Princeton 
+            Entrepreneurship Club to bring interested Princeton students to meet and talk to leaders 
+            in artificial intelligence.
+          </p>
+          <Link 
+            href="/aitt" 
+            className="text-princeton-orange hover:text-princeton-orange-dark"
+          >
+            Learn more about AITT →
+          </Link>
+        </div>
+      </section>
+
+      {/* Latest Updates Section */}
+      <section className="bg-gray-50 py-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold mb-8">Latest Updates</h2>
+          <div className="grid gap-8">
+            {newsItems.map((item, index) => (
+              <article 
+                key={index} 
+                className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow"
               >
-                Learn More About AITT
-              </a>
-            </div>
-            <div className="relative h-[400px]">
-              <Image
-                src="/silicon-valley.jpg" // Add an image from the trek
-                alt="AI Tiger Trek in Silicon Valley"
-                fill
-                className="object-cover rounded-lg shadow-xl"
-              />
-            </div>
+                <div className="flex justify-between items-start mb-4">
+                  <h3 className="text-xl font-semibold">{item.title}</h3>
+                  <span className="text-gray-500">{item.date}</span>
+                </div>
+                <p className="text-gray-700 mb-4">{item.preview}</p>
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-500">{item.author}</span>
+                  <Link 
+                    href={`/news/${item.slug}`}
+                    className="text-princeton-orange hover:text-princeton-orange-dark"
+                  >
+                    Read Full →
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Join Us Section */}
-      <section className={`py-20 bg-[${princetonOrange}] text-white`}>
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold mb-8">Join Our Community</h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto">
-            Get involved with AI@Princeton! Join our listserv to stay updated on events, 
-            presentations, and opportunities.
-          </p>
-          <a 
-            href="#" 
-            className="bg-white text-black px-8 py-3 rounded-full hover:bg-opacity-90 inline-block"
-          >
-            Join the Listserv
-          </a>
+      {/* Contact Section */}
+      <section className="py-16 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold mb-8">Reach Out!</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div>
+              <h3 className="text-2xl font-semibold mb-4">Email</h3>
+              <p className="mb-4">
+                If you have any questions, please email{' '}
+                <a 
+                  href="mailto:kw6487@princeton.edu"
+                  className="text-princeton-orange hover:text-princeton-orange-dark"
+                >
+                  kw6487@princeton.edu
+                </a>
+              </p>
+            </div>
+            <div>
+              <h3 className="text-2xl font-semibold mb-4">Join Our Community</h3>
+              <div className="space-y-4">
+                <a 
+                  href="#" 
+                  className="block text-princeton-orange hover:text-princeton-orange-dark"
+                >
+                  View our recent Emails
+                </a>
+                <a 
+                  href="#" 
+                  className="block text-princeton-orange hover:text-princeton-orange-dark"
+                >
+                  Join the listserv
+                </a>
+                <a 
+                  href="#" 
+                  className="block text-princeton-orange hover:text-princeton-orange-dark"
+                >
+                  Follow us on Twitter
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-
-      {/* Footer */}
       <Footer />
-    </div>
+    </main>
+    
   );
 }
