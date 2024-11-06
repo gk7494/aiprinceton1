@@ -1,101 +1,156 @@
 import Image from "next/image";
+import Footer from "./components/Footer";
+
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const princetonOrange = "#F58025";
+  const princetonBlack = "#000000";
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="relative h-screen flex items-center justify-center bg-black">
+        <div className="absolute inset-0 opacity-50">
+          <Image
+            src="/princeton-campus.jpg" // Add an image of Princeton's campus
+            alt="Princeton Campus"
+            fill
+            className="object-cover"
+          />
+        </div>
+        <div className="relative z-10 text-center text-white max-w-4xl mx-auto px-6">
+          <h1 className="text-6xl font-bold mb-6">AI@Princeton</h1>
+          <p className="text-xl mb-8">
+            Advancing artificial intelligence research and education at Princeton University
+          </p>
+          <a 
+            href="#about"
+            className={`bg-[${princetonOrange}] text-white px-8 py-3 rounded-full hover:bg-opacity-90 transition-all`}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
+            Learn More
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className={`text-4xl font-bold mb-12 text-[${princetonOrange}]`}>Who We Are</h2>
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <p className="text-lg mb-6">
+                AI@Princeton is an undergraduate-led student community at Princeton University 
+                that focuses on research and engineering developments in Artificial Intelligence. 
+                Our aim is to create a place to expose Princeton undergrads to the fast growing 
+                field of AI in an accessible way outside of the classroom.
+              </p>
+              <p className="text-lg">
+                We host weekly meetings (with refreshments of course) where students present 
+                recent developments and research in AI that they find interesting.
+              </p>
+            </div>
+            <div className="relative h-[400px]">
+              <Image
+                src="/ai-meeting.jpg" // Add an image of students meeting
+                alt="AI@Princeton Meeting"
+                fill
+                className="object-cover rounded-lg shadow-xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Latest Updates Section */}
+      <section className={`py-20 bg-[${princetonBlack}] text-white`}>
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-4xl font-bold mb-12">Latest Updates</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Featured Update */}
+            <div className={`bg-[${princetonOrange}] p-8 rounded-lg`}>
+              <h3 className="text-2xl font-bold mb-4">
+                Prof. Ellen Zhong Talk: ML x Structural Biology
+              </h3>
+              <p className="mb-4">
+                Join us for an exciting talk about cutting-edge research in ML and Structural Biology.
+              </p>
+              <a href="/news" className="text-white font-bold hover:underline">
+                Read More →
+              </a>
+            </div>
+            {/* Recent Events */}
+            <div className="space-y-6">
+              <div className="bg-white/10 p-6 rounded-lg">
+                <h3 className="text-xl font-bold mb-2">GPT4 Research Breakthrough</h3>
+                <p>Benjamin Lemkin '26 presents his discoveries...</p>
+              </div>
+              <div className="bg-white/10 p-6 rounded-lg">
+                <h3 className="text-xl font-bold mb-2">Friday Presentation</h3>
+                <p>Learn about machine learning experiences...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Tiger Trek Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className={`text-4xl font-bold mb-12 text-[${princetonOrange}]`}>AI Tiger Trek</h2>
+          <div className="grid md:grid-cols-2 gap-12">
+            <div>
+              <p className="text-lg mb-6">
+                Princeton's AI TigerTrek is a collaboration bringing students to meet leaders 
+                in artificial intelligence across Silicon Valley.
+              </p>
+              <div className="grid grid-cols-2 gap-4 mb-6">
+                <div className="text-center p-4 bg-gray-100 rounded-lg">
+                  <span className="text-3xl font-bold block">12</span>
+                  <span className="text-sm">Selected Students</span>
+                </div>
+                <div className="text-center p-4 bg-gray-100 rounded-lg">
+                  <span className="text-3xl font-bold block">150+</span>
+                  <span className="text-sm">Applicants</span>
+                </div>
+              </div>
+              <a 
+                href="/aitt" 
+                className={`inline-block bg-[${princetonBlack}] text-white px-6 py-3 rounded-full hover:bg-opacity-90`}
+              >
+                Learn More About AITT
+              </a>
+            </div>
+            <div className="relative h-[400px]">
+              <Image
+                src="/silicon-valley.jpg" // Add an image from the trek
+                alt="AI Tiger Trek in Silicon Valley"
+                fill
+                className="object-cover rounded-lg shadow-xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Join Us Section */}
+      <section className={`py-20 bg-[${princetonOrange}] text-white`}>
+        <div className="max-w-6xl mx-auto px-6 text-center">
+          <h2 className="text-4xl font-bold mb-8">Join Our Community</h2>
+          <p className="text-xl mb-8 max-w-2xl mx-auto">
+            Get involved with AI@Princeton! Join our listserv to stay updated on events, 
+            presentations, and opportunities.
+          </p>
+          <a 
+            href="#" 
+            className="bg-white text-black px-8 py-3 rounded-full hover:bg-opacity-90 inline-block"
+          >
+            Join the Listserv
+          </a>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }

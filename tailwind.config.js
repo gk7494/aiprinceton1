@@ -8,6 +8,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        princeton: {
+          orange: '#F58025',
+          black: '#000000',
+        },
         background: "var(--background)",
         foreground: "var(--foreground)",
       },

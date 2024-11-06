@@ -1,4 +1,7 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {};
+const nextConfig = {
+    reactStrictMode: true,
+    pageExtensions: ['js', 'jsx'],
+}
 
-export default nextConfig;
+export default nextConfig
