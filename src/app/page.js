@@ -82,7 +82,7 @@ export default function Home() {
             <div className="space-y-6">
               <div className="bg-white/10 p-6 rounded-lg">
                 <h3 className="text-xl font-bold mb-2">GPT4 Research Breakthrough</h3>
-                <p>Benjamin Lemkin '26 presents his discoveries...</p>
+                <p>Benjamin Lemkin &apos;26 presents his discoveries...</p>
               </div>
               <div className="bg-white/10 p-6 rounded-lg">
                 <h3 className="text-xl font-bold mb-2">Friday Presentation</h3>
@@ -100,7 +100,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-12">
             <div>
               <p className="text-lg mb-6">
-                Princeton's AI TigerTrek is a collaboration bringing students to meet leaders 
+                Princeton&apos;s AI TigerTrek is a collaboration bringing students to meet leaders 
                 in artificial intelligence across Silicon Valley.
               </p>
               <div className="grid grid-cols-2 gap-4 mb-6">

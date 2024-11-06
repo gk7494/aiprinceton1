@@ -35,7 +35,7 @@ export default function About() {
           <h2 className="text-3xl font-semibold mb-4">AI Tiger Trek</h2>
           <h3 className="text-2xl font-medium mb-3">What is AI TigerTrek (AITT)?</h3>
           <p className="text-lg mb-6">
-            Princeton's AI TigerTrek is a collaboration between AI@Princeton and the Princeton Entrepreneurship Club to bring interested Princeton students to meet and talk to engineers, investors, entrepreneurs, and researchers who have made a significant impact in the ever-growing field of artificial intelligence.
+            Princeton&apos;s AI TigerTrek is a collaboration between AI@Princeton and the Princeton Entrepreneurship Club to bring interested Princeton students to meet and talk to engineers, investors, entrepreneurs, and researchers who have made a significant impact in the ever-growing field of artificial intelligence.
           </p>
           
           <h3 className="text-2xl font-medium mb-3">2023 AI Tiger Trek</h3>

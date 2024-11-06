@@ -20,7 +20,7 @@ export default function AITTPage() {
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">What is AI TigerTrek (AITT)?</h2>
             <p className="text-lg text-gray-700 mb-8">
-              Princeton's AI TigerTrek is a collaboration between AI@Princeton and the Princeton 
+              Princeton&apos;s AI TigerTrek is a collaboration between AI@Princeton and the Princeton 
               Entrepreneurship Club to bring interested Princeton students to meet and talk to 
               engineers, investors, entrepreneurs, and researchers who have made a significant 
               impact in the ever-growing field of artificial intelligence.
@@ -78,7 +78,7 @@ export default function AITTPage() {
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">Interested in AITT 2024?</h2>
             <p className="text-lg text-gray-700 mb-8">
-              Stay tuned for announcements about next year's AI Tiger Trek!
+              Stay tuned for announcements about next year&apos;s AI Tiger Trek!
             </p>
             <button className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors">
               Join Our Mailing List
