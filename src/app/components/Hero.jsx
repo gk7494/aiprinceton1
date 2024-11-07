@@ -140,7 +140,7 @@ const Hero = () => {
       >
         <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black z-10" />
         <Image
-          src="/alanturing.jpg" // Make sure to add this image to your public folder
+          src="/alanturing.jpg"
           alt="Alan Turing"
           fill
           className="object-cover object-center scale-110"
@@ -173,7 +173,7 @@ const Hero = () => {
           <div className="flex flex-col md:flex-row items-center gap-8">
             <div className="relative w-48 h-48 shrink-0">
               <Image
-                src="/turing-potrait.jpg" 
+                src="/turing-portrait.jpg"
                 alt="Alan Turing Portrait"
                 fill
                 className="object-cover rounded-lg shadow-xl"
@@ -183,9 +183,9 @@ const Hero = () => {
             </div>
             <div className="flex-1 text-left">
               <p className="text-lg text-gray-300 italic mb-4">
-                "{turingQuotes[0]}"
+                {turingQuotes[0].text}
               </p>
-              <p className="text-princeton-orange">- Alan Turing</p>
+              <p className="text-princeton-orange">- Alan Turing, {turingQuotes[0].year}</p>
               <p className="text-sm text-gray-400 mt-2">
                 Father of Computer Science and Artificial Intelligence
               </p>
