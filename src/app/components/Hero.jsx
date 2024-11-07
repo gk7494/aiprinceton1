@@ -182,8 +182,8 @@ const Hero = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-lg" />
             </div>
             <div className="flex-1 text-left">
-              <p className="text-lg text-gray-300 italic mb-4">
-                {turingQuotes[0].text}
+            <p className="text-lg text-gray-300 italic mb-4">
+                {turingQuotes[0].text.replace(/"/g, '&quot;')}
               </p>
               <p className="text-princeton-orange">- Alan Turing, {turingQuotes[0].year}</p>
               <p className="text-sm text-gray-400 mt-2">
