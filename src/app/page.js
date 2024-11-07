@@ -1,49 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-
+import Hero from './components/Hero';
 
 export default function Home() {
   const newsItems = [/* ... your existing news items ... */];
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-black via-[#1a1a2e] to-[#16213e]">
-      {/* Hero Section with Dynamic Background */}
-      <section className="relative min-h-[80vh] flex items-center overflow-hidden">
-        {/* AI-themed animated background */}
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-black/90 via-[#1a1a2e]/90 to-[#16213e]/90 z-10"></div>
-          <div className="absolute inset-0" 
-            style={{
-              backgroundImage: `
-                radial-gradient(circle at 20px 20px, rgba(245, 128, 37, 0.2) 3px, transparent 0),
-                radial-gradient(circle at 40px 70px, rgba(245, 128, 37, 0.15) 3px, transparent 0)
-              `,
-              backgroundSize: '120px 120px',
-              animation: 'patternShift 20s ease infinite',
-            }}>
-          </div>
-        </div>
-        
-        {/* Hero Content */}
-        <div className="relative z-20 max-w-6xl mx-auto px-6 py-20">
-          <h1 className="text-7xl font-bold mb-8 text-white bg-clip-text">
-            AI@Princeton
-          </h1>
-          <p className="text-2xl text-gray-300 max-w-2xl leading-relaxed">
-            Advancing artificial intelligence research and education at Princeton University
-          </p>
-          <div className="mt-12">
-            <Link 
-              href="/about"
-              className="px-8 py-4 bg-princeton-orange text-white rounded-full 
-                hover:bg-princeton-orange-dark transition-all transform hover:scale-105
-                shadow-[0_0_20px_rgba(245,128,37,0.3)]"
-            >
-              Join Our Community →
-            </Link>
-          </div>
-        </div>
-      </section>
+    <Hero />
 
       {/* About Section with Neural Network Visual */}
       <section className="relative py-24 px-6 overflow-hidden">
