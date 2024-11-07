@@ -6,12 +6,26 @@ const Hero = () => {
   const canvasRef = useRef(null);
   const [scrollY, setScrollY] = useState(0);
 
+
   const turingQuotes = [
-    "We can only see a short distance ahead, but we can see plenty there that needs to be done.",
-    "A computer would deserve to be called intelligent if it could deceive a human into believing that it was human.",
-    "The original question, 'Can machines think?' I believe to be too meaningless to deserve discussion.",
-    "Sometimes it is the people no one imagines anything of who do the things that no one can imagine.",
+    {
+      text: "We can only see a short distance ahead, but we can see plenty there that needs to be done.",
+      year: "1950"
+    },
+    {
+      text: "A computer would deserve to be called intelligent if it could deceive a human into believing that it was human.",
+      year: "1950"
+    },
+    {
+      text: `The original question, "Can machines think?" I believe to be too meaningless to deserve discussion.`,
+      year: "1952"
+    },
+    {
+      text: "Sometimes it is the people no one imagines anything of who do the things that no one can imagine.",
+      year: "1954"
+    },
   ];
+
 
    // Handle parallax effect
    useEffect(() => {
