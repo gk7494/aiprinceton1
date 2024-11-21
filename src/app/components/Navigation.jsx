@@ -1,146 +1,99 @@
-'use client';
+'use client'
 
-import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState } from 'react'
+import { useTheme } from 'next-themes'
+import Link from 'next/link'
 
-const Navigation = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+export default function Navigation() {
+  const [isOpen, setIsOpen] = useState(false)
+  const { theme, setTheme } = useTheme()
 
-  // Prevent scroll when menu is open
-  useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isMenuOpen]);
-
-  const navItems = [
-    { name: 'Home', href: '/' },
-    { name: 'AI Tiger Trek', href: '/aitt' },
-    { name: 'About', href: '/about' },
-    { name: 'Officers', href: '/officers' },
-    { name: 'Past Presentations', href: '/past-presentations' },
-  ];
+  const toggleTheme = () => {
+    setTheme(theme === 'dark' ? 'light' : 'dark')
+  }
 
   return (
-    <nav className="fixed w-full z-50">
-      {/* Main Navigation Bar */}
-      <div className="bg-gradient-to-b from-black/95 to-black/80 backdrop-blur-sm border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            {/* Logo */}
-            <Link 
-              href="/" 
-              className="flex items-center space-x-2 z-50"
-            >
-              <span className="text-princeton-orange font-bold text-xl">AI@Princeton</span>
+    <nav className="fixed w-full z-50 bg-black/80 dark:bg-white/80 backdrop-blur-md transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <div className="flex-shrink-0">
+            <Link href="/" className="text-white dark:text-gray-900 font-bold text-xl flex items-center">
+              <span className="text-2xl mr-2">🐯</span> AI@Princeton
             </Link>
+          </div>
 
-            {/* Desktop Menu */}
-            <div className="hidden md:flex items-center space-x-8">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="text-gray-300 hover:text-princeton-orange transition-colors duration-200 text-sm font-medium"
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <button className="bg-princeton-orange text-white px-4 py-2 rounded-full text-sm font-medium 
-                hover:bg-princeton-orange-dark transition-colors duration-200
-                shadow-[0_0_20px_rgba(245,128,37,0.2)]">
-                Join Us
-              </button>
-            </div>
-
-            {/* Improved Mobile Menu Button */}
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            <Link href="/" className="text-gray-300 dark:text-gray-600 hover:text-white dark:hover:text-gray-900">
+              Home
+            </Link>
+            <Link href="/about" className="text-gray-300 dark:text-gray-600 hover:text-white dark:hover:text-gray-900">
+              About
+            </Link>
+            <Link href="/officers" className="text-gray-300 dark:text-gray-600 hover:text-white dark:hover:text-gray-900">
+              Officers
+            </Link>
+            <Link href="/aitt" className="text-gray-300 dark:text-gray-600 hover:text-white dark:hover:text-gray-900">
+              AITT
+            </Link>
+            <Link href="/events" className="text-gray-300 dark:text-gray-600 hover:text-white dark:hover:text-gray-900">
+              Events
+            </Link>
+            {/* Theme Toggle for Desktop */}
             <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden z-50 w-10 h-10 flex items-center justify-center rounded-full
-                bg-princeton-orange/10 hover:bg-princeton-orange/20 transition-colors duration-200
-                focus:outline-none"
-              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              onClick={toggleTheme}
+              className="p-2 rounded-lg text-gray-300 dark:text-gray-600 hover:text-white dark:hover:text-gray-900"
             >
-              <div className="relative w-5 h-4">
-                <span 
-                  className={`absolute w-5 h-0.5 bg-princeton-orange transform transition-all duration-300 ease-in-out
-                    ${isMenuOpen ? 'rotate-45 translate-y-1.5' : 'translate-y-0'}`}
-                />
-                <span 
-                  className={`absolute w-5 h-0.5 bg-princeton-orange transform transition-all duration-300 ease-in-out translate-y-1.5
-                    ${isMenuOpen ? 'opacity-0' : 'opacity-100'}`}
-                />
-                <span 
-                  className={`absolute w-5 h-0.5 bg-princeton-orange transform transition-all duration-300 ease-in-out
-                    ${isMenuOpen ? '-rotate-45 translate-y-1.5' : 'translate-y-3'}`}
-                />
-              </div>
+              {theme === 'dark' ? '🌞' : '🌙'}
+            </button>
+          </div>
+
+          {/* Mobile menu button */}
+          <div className="md:hidden flex items-center">
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="text-gray-300 dark:text-gray-600 hover:text-white dark:hover:text-gray-900"
+            >
+              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                {isOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Navigation Overlay */}
-      <div 
-        className={`fixed inset-0 bg-black/95 backdrop-blur-lg transform transition-all duration-500 ease-in-out md:hidden ${
-          isMenuOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-      >
-        {/* Close Button */}
-        <button
-          onClick={() => setIsMenuOpen(false)}
-          className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full
-            bg-princeton-orange/10 hover:bg-princeton-orange/20 transition-colors duration-200
-            focus:outline-none"
-          aria-label="Close menu"
-        >
-          <svg 
-            className="w-6 h-6 text-princeton-orange" 
-            fill="none" 
-            viewBox="0 0 24 24" 
-            stroke="currentColor"
+      {/* Mobile menu */}
+      <div className={`${isOpen ? 'block' : 'hidden'} md:hidden bg-black/90 dark:bg-white/90 backdrop-blur-md`}>
+        <div className="px-2 pt-2 pb-3 space-y-1">
+          <Link href="/" className="block px-3 py-2 text-gray-300 dark:text-gray-600 hover:text-white dark:hover:text-gray-900">
+            Home
+          </Link>
+          <Link href="/about" className="block px-3 py-2 text-gray-300 dark:text-gray-600 hover:text-white dark:hover:text-gray-900">
+            About
+          </Link>
+          <Link href="/officers" className="block px-3 py-2 text-gray-300 dark:text-gray-600 hover:text-white dark:hover:text-gray-900">
+            Officers
+          </Link>
+          <Link href="/aitt" className="block px-3 py-2 text-gray-300 dark:text-gray-600 hover:text-white dark:hover:text-gray-900">
+            AITT
+          </Link>
+          <Link href="/events" className="block px-3 py-2 text-gray-300 dark:text-gray-600 hover:text-white dark:hover:text-gray-900">
+            Events
+          </Link>
+          {/* Theme Toggle for Mobile */}
+          <button
+            onClick={toggleTheme}
+            className="block w-full text-left px-3 py-2 text-gray-300 dark:text-gray-600 hover:text-white dark:hover:text-gray-900"
           >
-            <path 
-              strokeLinecap="round" 
-              strokeLinejoin="round" 
-              strokeWidth={2} 
-              d="M6 18L18 6M6 6l12 12" 
-            />
-          </svg>
-        </button>
-
-        <div className="flex flex-col justify-center items-center h-full">
-          <div className="space-y-6 text-center">
-            {navItems.map((item) => (
-              <div key={item.name}>
-                <Link
-                  href={item.href}
-                  className="text-gray-300 hover:text-princeton-orange text-xl font-medium
-                    transition-colors duration-200 block py-2"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              </div>
-            ))}
-            <div className="pt-6">
-              <button className="bg-princeton-orange/20 hover:bg-princeton-orange text-princeton-orange hover:text-white 
-                px-8 py-3 rounded-full text-lg font-medium transition-all duration-300
-                border-2 border-princeton-orange hover:border-transparent
-                shadow-[0_0_20px_rgba(245,128,37,0.2)]">
-                Join Us
-              </button>
-            </div>
-          </div>
+            {theme === 'dark' ? 'Switch to Light Mode 🌞' : 'Switch to Dark Mode 🌙'}
+          </button>
         </div>
       </div>
     </nav>
-  );
-};
-
-export default Navigation;
+  )
+}

@@ -1,74 +1,243 @@
+import { ThemeToggle } from '../components/ThemeToggle'
+
+
 export default function Officers() {
-  const officers = [
+  const officers2024 = [
     {
       name: "Kevin Wang",
       role: "Co-President",
-      image: "/officers/kevin.jpg", // Add actual image paths
+      image: "/officers/kevin_wang-26bbc86b.jpeg",
       description: "Class of 2024, Computer Science",
-      linkedin: "https://linkedin.com/in/...", // Add actual LinkedIn URL
+      linkedin: "https://linkedin.com/in/...",
     },
     {
       name: "Shivam Kak",
       role: "Co-President",
-      image: "/officers/shivam.jpg", // Add actual image paths
+      image: "/officers/shivam_kak-0dd38696.jpg",
       description: "Class of 2024, Computer Science",
-      linkedin: "https://linkedin.com/in/shivam", // Add actual LinkedIn URL
+      linkedin: "https://linkedin.com/in/shivam",
     },
     {
-      name: "Sanjana Venkatesh",
+      name: "Isabel Liu",
       role: "Officer",
-      image: "/officers/sanjana.jpg", // Add actual image paths
+      image: "/officers/isabel_liu-4fafe11f.png",
       description: "Class of 2024, Computer Science",
-      linkedin: "https://linkedin.com/in/sanjana", // Add actual LinkedIn URL
+      linkedin: "https://linkedin.com/in/isabel",
     },
     {
       name: "Stefan Elez",
       role: "Officer",
-      image: "/officers/stefan.jpg", // Add actual image paths
+      image: "/officers/stefan_elez-099a47a4.jpg",
       description: "Class of 2024, Computer Science",
-      linkedin: "https://linkedin.com/in/stefan", // Add actual LinkedIn URL
+      linkedin: "https://linkedin.com/in/stefan",
     },
     {
       name: "Ethan Caldwell",
       role: "Officer",
-      image: "/officers/ethan.jpg", // Add actual image paths
+      image: "/officers/ethan_caldwell-eb3dd3b1.jpg",
       description: "Class of 2024, Computer Science",
-      linkedin: "https://linkedin.com/in/ethan", // Add actual LinkedIn URL
+      linkedin: "https://linkedin.com/in/ethan",
     },
-    // Add other officers here with similar structure
+    {
+      name: "Sanjana Venkatesh",
+      role: "Officer",
+      image: "/officers/sanjana_venkatesh-823f1d62.jpg",
+      description: "Class of 2024, Computer Science",
+      linkedin: "https://linkedin.com/in/sanjana",
+    },
+  ];
+
+  const officers2023 = [
+    {
+      name: "John Smith",
+      role: "Past President",
+      image: "/officers/placeholder.jpg",
+      description: "Class of 2023, Computer Science",
+      linkedin: "https://linkedin.com/in/...",
+    },
+    {
+      name: "Jane Doe",
+      role: "Past Vice President",
+      image: "/officers/placeholder.jpg",
+      description: "Class of 2023, Computer Science",
+      linkedin: "https://linkedin.com/in/...",
+    },
+    // Add more 2023 officers as needed
   ];
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-black via-[#1a1a2e] to-[#16213e] p-8 max-w-6xl mx-auto">
-      <h1 className="text-4xl font-bold mb-12 text-center text-white">AI @ Princeton</h1>
-      <h2 className="text-3xl font-semibold mb-8 text-center text-white">Our Team</h2>
-      <h3 className="text-2xl font-bold mb-6 text-center text-white">2024 Officers</h3>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {officers.map((officer, index) => (
-          <div key={index} className="bg-white/5 backdrop-blur-sm rounded-lg shadow-lg overflow-hidden p-6 transition-all hover:bg-white/10">
-            <div className="aspect-w-1 aspect-h-1">
-              <img
-                src={officer.image}
-                alt={officer.name}
-                className="w-full h-full object-cover rounded-t-lg"
-              />
+    <main className="min-h-screen bg-gradient-to-b from-black via-[#1a1a2e] to-[#16213e] dark:from-white dark:via-gray-50 dark:to-white">
+      {/* Hero Section with Large Title */}
+      <div className="relative py-24 px-6 overflow-hidden">
+        {/* Neural Network Background - adjusted for light mode */}
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 opacity-30 dark:opacity-20"
+            style={{
+              background: `
+                radial-gradient(circle at 20px 20px, rgba(245, 128, 37, 0.2) 3px, transparent 0),
+                radial-gradient(circle at 40px 70px, rgba(245, 128, 37, 0.15) 3px, transparent 0)
+              `,
+              backgroundSize: '120px 120px',
+              animation: 'patternShift 20s ease infinite',
+            }}>
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/50 dark:from-white/50 dark:via-transparent dark:to-white/50" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto">
+          <h1 className="text-7xl font-bold text-white dark:text-gray-900 mb-4">2024 Officers</h1>
+        </div>
+      </div>
+
+      {/* Timeline and Officers Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="relative">
+          {/* Timeline Line */}
+          <div className="hidden md:block absolute left-0 w-0.5 h-full bg-white/10 dark:bg-gray-200/50"></div>
+
+          {/* 2024 Officers Section */}
+          <div className="mb-20">
+            {/* Year Marker */}
+            <div className="hidden md:block absolute left-[-10px] bg-princeton-orange rounded-full w-5 h-5"></div>
+            <h2 className="md:ml-8 text-4xl font-bold text-white dark:text-gray-900 mb-12">Current Officers</h2>
+            
+            {/* Desktop Grid */}
+            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:ml-8">
+              {officers2024.map((officer, index) => (
+                <div 
+                  key={index} 
+                  className="group bg-white/5 dark:bg-white backdrop-blur-sm rounded-xl p-6 
+                    hover:bg-white/10 dark:hover:bg-gray-50 transition-all transform hover:-translate-y-1
+                    border border-white/10 dark:border-gray-200 hover:border-princeton-orange/50
+                    relative overflow-hidden shadow-lg"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-princeton-orange/0 to-princeton-orange/5 
+                    opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="relative z-10">
+                    <div className="aspect-w-1 aspect-h-1 mb-6">
+                      <img
+                        src={officer.image}
+                        alt={officer.name}
+                        className="w-full h-full object-cover rounded-lg"
+                      />
+                    </div>
+                    <h3 className="text-2xl font-semibold text-white dark:text-gray-900 mb-2">{officer.name}</h3>
+                    <h4 className="text-xl text-gray-300 dark:text-gray-600 mb-3">{officer.role}</h4>
+                    <p className="text-gray-400 dark:text-gray-700 mb-4">{officer.description}</p>
+                    <a
+                      href={officer.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-princeton-orange hover:text-princeton-orange-dark transition-colors"
+                    >
+                      LinkedIn Profile
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
-            <div className="p-4">
-              <h2 className="text-2xl font-semibold mb-2 text-white">{officer.name}</h2>
-              <h3 className="text-xl text-gray-300 mb-3">{officer.role}</h3>
-              <p className="text-gray-300 mb-4">{officer.description}</p>
-              <a
-                href={officer.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-princeton-orange hover:text-princeton-orange-dark"
-              >
-                LinkedIn Profile
-              </a>
+            {/* Mobile Vertical Scroll */}
+            <div className="md:hidden space-y-6">
+              {officers2024.map((officer, index) => (
+                <div 
+                  key={index} 
+                  className="bg-white/5 dark:bg-gray-50 backdrop-blur-sm rounded-xl p-6 
+                    border border-white/10 dark:border-gray-200"
+                >
+                  <div className="aspect-w-1 aspect-h-1 mb-6">
+                    <img
+                      src={officer.image}
+                      alt={officer.name}
+                      className="w-full h-full object-cover rounded-lg"
+                    />
+                  </div>
+                  <h3 className="text-2xl font-semibold text-white dark:text-gray-900 mb-2">{officer.name}</h3>
+                  <h4 className="text-xl text-gray-300 dark:text-gray-600 mb-3">{officer.role}</h4>
+                  <p className="text-gray-400 dark:text-gray-700 mb-4">{officer.description}</p>
+                  <a
+                    href={officer.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-princeton-orange hover:text-princeton-orange-dark transition-colors"
+                  >
+                    LinkedIn Profile
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
-        ))}
+
+          {/* 2023 Officers Section */}
+          <div className="relative">
+            {/* Year Marker */}
+            <div className="hidden md:block absolute left-[-10px] bg-gray-400 rounded-full w-5 h-5"></div>
+            <h2 className="md:ml-8 text-4xl font-bold text-white dark:text-gray-900 mb-12">2023 Officers</h2>
+            
+            {/* Desktop Grid */}
+            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:ml-8">
+              {officers2023.map((officer, index) => (
+                <div 
+                  key={index} 
+                  className="group bg-white/5 dark:bg-gray-50 backdrop-blur-sm rounded-xl p-6 
+                    hover:bg-white/10 dark:hover:bg-gray-100 transition-all
+                    border border-white/10 dark:border-gray-200
+                    relative overflow-hidden"
+                >
+                  <div className="relative z-10">
+                    <div className="aspect-w-1 aspect-h-1 mb-6">
+                      <img
+                        src={officer.image}
+                        alt={officer.name}
+                        className="w-full h-full object-cover rounded-lg"
+                      />
+                    </div>
+                    <h3 className="text-2xl font-semibold text-white dark:text-gray-900 mb-2">{officer.name}</h3>
+                    <h4 className="text-xl text-gray-300 dark:text-gray-600 mb-3">{officer.role}</h4>
+                    <p className="text-gray-400 dark:text-gray-700 mb-4">{officer.description}</p>
+                    <a
+                      href={officer.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-princeton-orange hover:text-princeton-orange-dark transition-colors"
+                    >
+                      LinkedIn Profile
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Mobile Vertical Scroll */}
+            <div className="md:hidden space-y-6">
+              {officers2023.map((officer, index) => (
+                <div 
+                  key={index} 
+                  className="bg-white/5 dark:bg-gray-50 backdrop-blur-sm rounded-xl p-6 
+                    border border-white/10 dark:border-gray-200"
+                >
+                  <div className="aspect-w-1 aspect-h-1 mb-6">
+                    <img
+                      src={officer.image}
+                      alt={officer.name}
+                      className="w-full h-full object-cover rounded-lg"
+                    />
+                  </div>
+                  <h3 className="text-2xl font-semibold text-white dark:text-gray-900 mb-2">{officer.name}</h3>
+                  <h4 className="text-xl text-gray-300 dark:text-gray-600 mb-3">{officer.role}</h4>
+                  <p className="text-gray-400 dark:text-gray-700 mb-4">{officer.description}</p>
+                  <a
+                    href={officer.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-princeton-orange hover:text-princeton-orange-dark transition-colors"
+                  >
+                    LinkedIn Profile
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </main>
   );

@@ -50,10 +50,10 @@ const Footer = () => {
   return (
     <footer className="relative overflow-hidden">
       {/* Enhanced Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-black via-[#1a1a2e] to-[#16213e]">
+      <div className="absolute inset-0 bg-gradient-to-br from-black via-[#1a1a2e] to-[#16213e] dark:from-white dark:via-gray-100 dark:to-gray-200">
         {/* Radial Gradient Overlay - Increased opacity */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,#F58025_0%,transparent_35%)] opacity-20"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,#F58025_0%,transparent_35%)] opacity-15"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,#F58025_0%,transparent_35%)] opacity-20 dark:opacity-10"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,#F58025_0%,transparent_35%)] opacity-15 dark:opacity-5"></div>
         
         {/* Neural Network Pattern - Increased contrast */}
         <div className="absolute inset-0" 
@@ -70,7 +70,7 @@ const Footer = () => {
         ></div>
 
         {/* Enhanced Grid Lines */}
-        <div className="absolute inset-0 opacity-30"
+        <div className="absolute inset-0 opacity-30 dark:opacity-20"
           style={{
             background: `
               linear-gradient(90deg, 
@@ -99,7 +99,7 @@ const Footer = () => {
         ></div>
 
         {/* Diagonal Lines - Added for more depth */}
-        <div className="absolute inset-0 opacity-25"
+        <div className="absolute inset-0 opacity-25 dark:opacity-15"
           style={{
             background: `
               linear-gradient(45deg, 
@@ -122,11 +122,11 @@ const Footer = () => {
 
       {/* AI/ML Symbols with increased visibility */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-10 left-10 text-6xl opacity-10 blur-[2px]">⚛️</div>
-        <div className="absolute top-20 right-20 text-5xl opacity-10 blur-[2px]"></div>
-        <div className="absolute bottom-10 left-1/4 text-4xl opacity-10 blur-[2px]"></div>
-        <div className="absolute top-1/3 right-1/3 text-5xl opacity-10 blur-[2px]"></div>
-        <div className="absolute bottom-20 right-10 text-6xl opacity-10 blur-[2px]"></div>
+        <div className="absolute top-10 left-10 text-6xl opacity-10 blur-[2px] dark:opacity-5">⚛️</div>
+        <div className="absolute top-20 right-20 text-5xl opacity-10 blur-[2px] dark:opacity-5"></div>
+        <div className="absolute bottom-10 left-1/4 text-4xl opacity-10 blur-[2px] dark:opacity-5"></div>
+        <div className="absolute top-1/3 right-1/3 text-5xl opacity-10 blur-[2px] dark:opacity-5"></div>
+        <div className="absolute bottom-20 right-10 text-6xl opacity-10 blur-[2px] dark:opacity-5"></div>
       </div>
 
       {/* Main Content */}
@@ -138,7 +138,7 @@ const Footer = () => {
             <Link href="/" className="inline-block">
               <h3 className="text-2xl font-bold text-princeton-orange mb-4">AI@Princeton</h3>
             </Link>
-            <p className="text-gray-400 text-sm">
+            <p className="text-gray-400 dark:text-gray-600 text-sm">
               Advancing artificial intelligence conversation and education at Princeton University
             </p>
           </div>
@@ -146,13 +146,13 @@ const Footer = () => {
           {/* Footer Sections */}
           {Object.values(footerSections).map((section) => (
             <div key={section.title} className="col-span-1">
-              <h4 className="text-lg font-semibold mb-4 text-white">{section.title}</h4>
+              <h4 className="text-lg font-semibold mb-4 text-white dark:text-gray-900">{section.title}</h4>
               <ul className="space-y-3">
                 {section.links.map((link) => (
                   <li key={link.name}>
                     <a
                       href={link.href}
-                      className="text-gray-400 hover:text-princeton-orange transition-colors flex items-center text-sm"
+                      className="text-gray-400 dark:text-gray-600 hover:text-princeton-orange transition-colors flex items-center text-sm"
                     >
                       {link.icon && link.icon}
                       {link.name}
@@ -165,21 +165,21 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-gray-800 pt-8 mt-8">
+        <div className="border-t border-gray-800 dark:border-gray-300 pt-8 mt-8">
           <div className="flex flex-col sm:flex-row justify-between items-center">
-            <p className="text-gray-400 text-sm mb-4 sm:mb-0">
+            <p className="text-gray-400 dark:text-gray-600 text-sm mb-4 sm:mb-0">
               © {currentYear} AI@Princeton. All rights reserved.
             </p>
             <div className="flex space-x-6">
               <a
                 href="#"
-                className="text-gray-400 hover:text-princeton-orange transition-colors text-sm"
+                className="text-gray-400 dark:text-gray-600 hover:text-princeton-orange transition-colors text-sm"
               >
                 Privacy Policy
               </a>
               <a
                 href="#"
-                className="text-gray-400 hover:text-princeton-orange transition-colors text-sm"
+                className="text-gray-400 dark:text-gray-600 hover:text-princeton-orange transition-colors text-sm"
               >
                 Terms of Service
               </a>

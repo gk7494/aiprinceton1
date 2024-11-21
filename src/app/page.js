@@ -22,14 +22,14 @@ export default function Home() {
   ];
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-black via-[#1a1a2e] to-[#16213e]">
+    <main className="min-h-screen bg-gradient-to-b from-black via-[#1a1a2e] to-[#16213e] dark:from-white dark:via-gray-50 dark:to-white">
       <Hero />
 
       {/* About Section with Neural Network Visual */}
       <section className="relative py-24 px-6 overflow-hidden">
         {/* Neural Network Background */}
         <div className="absolute inset-0">
-          <div className="absolute inset-0 opacity-30"
+          <div className="absolute inset-0 opacity-30 dark:opacity-20"
             style={{
               background: `
                 radial-gradient(circle at 20px 20px, rgba(245, 128, 37, 0.2) 3px, transparent 0),
@@ -39,18 +39,18 @@ export default function Home() {
               animation: 'patternShift 20s ease infinite',
             }}>
           </div>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/50 dark:from-white/50 dark:via-transparent dark:to-white/50" />
         </div>
 
         <div className="relative max-w-6xl mx-auto">
-          <h2 className="text-4xl font-bold mb-12 text-white">Who We Are</h2>
+          <h2 className="text-4xl font-bold mb-12 text-white dark:text-gray-900">Who We Are</h2>
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <p className="text-xl text-gray-300 leading-relaxed">
+              <p className="text-xl text-gray-300 dark:text-gray-700 leading-relaxed">
                 AI@Princeton is an undergraduate-led student community at Princeton University that focuses on research 
                 and engineering developments in Artificial Intelligence.
               </p>
-              <p className="text-xl text-gray-300 leading-relaxed">
+              <p className="text-xl text-gray-300 dark:text-gray-700 leading-relaxed">
                 Our aim is to create a place to expose Princeton undergrads to the fast growing field of AI in an 
                 accessible way outside of the classroom.
               </p>
@@ -79,7 +79,7 @@ export default function Home() {
 
       {/* What We Do Section with Cards */}
       <section className="relative py-24 px-6">
-        <div className="absolute inset-0 opacity-20">
+        <div className="absolute inset-0 opacity-20 dark:opacity-10">
           <div className="absolute inset-0" 
             style={{
               background: `
@@ -96,7 +96,7 @@ export default function Home() {
         </div>
 
         <div className="relative max-w-6xl mx-auto">
-          <h2 className="text-4xl font-bold mb-12 text-white">What We Do</h2>
+          <h2 className="text-4xl font-bold mb-12 text-white dark:text-gray-900">What We Do</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
@@ -117,17 +117,17 @@ export default function Home() {
             ].map((item, index) => (
               <div 
                 key={index} 
-                className="group bg-white/5 backdrop-blur-sm rounded-xl p-8 
-                  hover:bg-white/10 transition-all transform hover:-translate-y-1
-                  border border-white/10 hover:border-princeton-orange/50
+                className="group bg-white/5 dark:bg-white/10 backdrop-blur-sm rounded-xl p-8 
+                  hover:bg-white/10 dark:hover:bg-white/20 transition-all transform hover:-translate-y-1
+                  border border-white/10 dark:border-gray-200 hover:border-princeton-orange/50
                   relative overflow-hidden"
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-princeton-orange/0 to-princeton-orange/5 
                   opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="relative z-10">
                   <div className="text-4xl mb-4">{item.icon}</div>
-                  <h3 className="text-xl font-semibold mb-4 text-white">{item.title}</h3>
-                  <p className="text-gray-300">{item.description}</p>
+                  <h3 className="text-xl font-semibold mb-4 text-white dark:text-gray-900">{item.title}</h3>
+                  <p className="text-gray-300 dark:text-gray-700">{item.description}</p>
                 </div>
               </div>
             ))}
@@ -138,26 +138,26 @@ export default function Home() {
       {/* Latest Updates Section */}
       <section className="relative py-24 px-6">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl font-bold mb-12 text-white">Latest Updates</h2>
+          <h2 className="text-4xl font-bold mb-12 text-white dark:text-gray-900">Latest Updates</h2>
           <div className="grid gap-8">
             {newsItems.map((item, index) => (
               <article 
                 key={index} 
-                className="group bg-white/5 backdrop-blur-sm rounded-xl p-8
-                  hover:bg-white/10 transition-all border border-white/10
+                className="group bg-white/5 dark:bg-white/10 backdrop-blur-sm rounded-xl p-8
+                  hover:bg-white/10 dark:hover:bg-white/20 transition-all border border-white/10 dark:border-gray-200
                   hover:border-princeton-orange/50 relative overflow-hidden"
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-princeton-orange/0 to-princeton-orange/5 
                   opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="relative z-10">
                   <div className="flex flex-col md:flex-row justify-between items-start gap-4 mb-6">
-                    <h3 className="text-2xl font-semibold text-white">{item.title}</h3>
+                    <h3 className="text-2xl font-semibold text-white dark:text-gray-900">{item.title}</h3>
                     <span className="text-princeton-orange px-4 py-1 rounded-full 
                       bg-princeton-orange/10 text-sm whitespace-nowrap">{item.date}</span>
                   </div>
-                  <p className="text-gray-300 mb-6 text-lg">{item.preview}</p>
+                  <p className="text-gray-300 dark:text-gray-700 mb-6 text-lg">{item.preview}</p>
                   <div className="flex justify-between items-center">
-                    <span className="text-gray-400">{item.author}</span>
+                    <span className="text-gray-400 dark:text-gray-600">{item.author}</span>
                     <Link 
                       href={`/news/${item.slug}`}
                       className="text-princeton-orange hover:text-princeton-orange-dark

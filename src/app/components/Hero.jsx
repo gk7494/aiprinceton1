@@ -173,7 +173,7 @@ const Hero = () => {
           <div className="flex flex-col md:flex-row items-center gap-8">
             <div className="relative w-48 h-48 shrink-0">
               <Image
-                src="/turing-portrait.jpg"
+                src="/alan-turing.jpg"
                 alt="Alan Turing Portrait"
                 fill
                 className="object-cover rounded-lg shadow-xl"
