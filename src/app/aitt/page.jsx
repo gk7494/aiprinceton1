@@ -192,7 +192,7 @@ export default function AITTPage() {
             </p>
             <p className="text-lg mb-8">
               Our mission is to inspire and equip the next generation of leaders in AI by offering unparalleled access to 
-              insights and mentorship from the field's most influential figures.
+              insights and mentorship from the field&apos;s most influential figures.
             </p>
           </div>
         </section>
