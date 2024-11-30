@@ -4,6 +4,7 @@ import { DataSet, Network } from 'vis-network/standalone';
 import Slider from 'react-slick';
 import "slick-carousel/slick/slick.css"; 
 import "slick-carousel/slick/slick-theme.css";
+import Image from 'next/image';
 
 export default function AITTPage() {
     const companies = [
@@ -50,10 +51,10 @@ export default function AITTPage() {
       { src: "/images/nuro1.jpg", alt: "With Abhishek Das at Salesforce Park!" },
       { src: "/images/nuro2.jpg", alt: "Dinner with Lisha Li from Rosebud AI and Slater Stich from Bain Capital Ventures." },
       { src: "/images/nuro3.jpg", alt: "Perception presentation at Nuro." },
-      { src: "/images/nuro4.jpg", alt: "With Dragomir Anguelov at Waymo’s headquarters, in front of a self-driving car." },
+      { src: "/images/nuro4.jpg", alt: "With Dragomir Anguelov at Waymo&apos;s headquarters, in front of a self-driving car." },
       { src: "/images/nuro5.jpg", alt: "With Noam Brown from OpenAI at a coffee shop." },
       { src: "/images/nuro6.jpg", alt: "Meeting with Jerry Liu from Llama." },
-      { src: "/images/nuro7.jpg", alt: "Our group at Databricks’ office with Hanlin Tang." },
+      { src: "/images/nuro7.jpg", alt: "Our group at Databricks&apos; office with Hanlin Tang." },
       { src: "/images/nuro8.jpg", alt: "Our group in conversation with Sebastian Thrun at Salesforce Park." },
     ];
 
@@ -98,7 +99,7 @@ export default function AITTPage() {
         return () => {
             network.destroy();
         };
-    }, [speakers, connections]);
+    }, []);
 
     // Define Leaders of 2025 AI Tiger Trek
     const leaders2025 = [
@@ -185,7 +186,7 @@ export default function AITTPage() {
           <div className="max-w-6xl mx-auto text-center">
             <h2 className="text-4xl font-bold mb-6 text-blue-600 dark:text-blue-400">What is AI TigerTrek (AITT)?</h2>
             <p className="text-lg mb-8">
-              Princeton’s AI TigerTrek is a transformative experience that bridges the gap between academia and industry. 
+              Princeton&apos;s AI TigerTrek is a transformative experience that bridges the gap between academia and industry. 
               By connecting students with top engineers, investors, entrepreneurs, and researchers, AITT provides a unique 
               opportunity to engage with the pioneers shaping the future of artificial intelligence.
             </p>
@@ -202,7 +203,7 @@ export default function AITTPage() {
             <Slider {...sliderSettings}>
               {companies.map((company, index) => (
                 <div key={index} className="flex justify-center items-center bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md">
-                  <img src={company.logo} alt={company.name} className="h-16 w-auto mx-auto" />
+                  <Image src={company.logo} alt={company.name} className="h-16 w-auto mx-auto" width={64} height={64} />
                 </div>
               ))}
             </Slider>
@@ -324,7 +325,7 @@ export default function AITTPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {galleryImages.map((image, index) => (
                 <div key={index} className="bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-md">
-                  <img src={image.src} alt={image.alt} className="w-full h-auto" />
+                  <Image src={image.src} alt={image.alt} className="w-full h-auto" width={300} height={200} />
                   <p className="p-2 text-center text-gray-600">{image.alt}</p>
                 </div>
               ))}
