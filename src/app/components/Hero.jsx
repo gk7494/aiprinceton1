@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image'
+import Image from 'next/image';
+
 const Hero = () => {
   const canvasRef = useRef(null);
   const [scrollY, setScrollY] = useState(0);
-
 
   const turingQuotes = [
     {
@@ -26,9 +26,8 @@ const Hero = () => {
     },
   ];
 
-
-   // Handle parallax effect
-   useEffect(() => {
+  // Handle parallax effect
+  useEffect(() => {
     const handleScroll = () => {
       setScrollY(window.scrollY);
     };
@@ -132,13 +131,13 @@ const Hero = () => {
 
       {/* Alan Turing Image with Parallax */}
       <div 
-        className="absolute inset-0 z-0 opacity-20"
+        className="absolute inset-0 z-0 opacity-20 dark:opacity-50"
         style={{
           transform: `translateY(${scrollY * 0.5}px)`,
           transition: 'transform 0.1s ease-out',
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black z-10 dark:from-transparent dark:via-transparent dark:to-transparent" />
         <Image
           src="/alanturing.jpg"
           alt="Alan Turing"
@@ -152,14 +151,14 @@ const Hero = () => {
       {/* Content */}
       <div className="relative z-10 max-w-6xl mx-auto px-6 py-20 text-center">
         <h1 
-          className="text-7xl font-bold mb-8 text-white opacity-0 translate-y-4
+          className="text-7xl font-bold mb-8 text-white dark:text-gray-900 opacity-0 translate-y-4
             animate-[fadeInUp_0.8s_ease-out_forwards]"
         >
           AI@Princeton
         </h1>
 
         <p 
-          className="text-2xl text-gray-300 max-w-2xl mx-auto leading-relaxed mb-12
+          className="text-2xl text-gray-300 dark:text-gray-700 max-w-2xl mx-auto leading-relaxed mb-12
             opacity-0 translate-y-4 animate-[fadeInUp_0.8s_ease-out_0.2s_forwards]"
         >
           Advancing artificial intelligence research and education at Princeton University
@@ -167,7 +166,7 @@ const Hero = () => {
 
         {/* Turing Quote with Portrait */}
         <div
-          className="max-w-3xl mx-auto bg-black/30 backdrop-blur-sm rounded-xl p-8 mb-12
+          className="max-w-3xl mx-auto bg-black/30 dark:bg-white/30 backdrop-blur-sm rounded-xl p-8 mb-12
             opacity-0 translate-y-4 animate-[fadeInUp_0.8s_ease-out_0.4s_forwards]"
         >
           <div className="flex flex-col md:flex-row items-center gap-8">
@@ -179,14 +178,14 @@ const Hero = () => {
                 className="object-cover rounded-lg shadow-xl"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-lg" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent dark:from-white/50 dark:to-transparent rounded-lg" />
             </div>
             <div className="flex-1 text-left">
-            <p className="text-lg text-gray-300 italic mb-4">
+              <p className="text-lg text-gray-300 dark:text-gray-700 italic mb-4">
                 {turingQuotes[0].text.replace(/"/g, '&quot;')}
               </p>
               <p className="text-princeton-orange">- Alan Turing, {turingQuotes[0].year}</p>
-              <p className="text-sm text-gray-400 mt-2">
+              <p className="text-sm text-gray-400 dark:text-gray-600 mt-2">
                 Father of Computer Science and Artificial Intelligence
               </p>
             </div>
@@ -198,7 +197,7 @@ const Hero = () => {
         >
           <a 
             href="/join"
-            className="inline-block px-8 py-4 bg-princeton-orange text-white rounded-full 
+            className="inline-block px-8 py-4 bg-princeton-orange text-white dark:text-gray-900 rounded-full 
               hover:bg-princeton-orange-dark transition-all transform hover:scale-105
               shadow-[0_0_20px_rgba(245,128,37,0.3)]"
           >
@@ -208,7 +207,7 @@ const Hero = () => {
       </div>
 
       {/* Decorative Elements */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent z-20" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent dark:from-white dark:to-transparent z-20" />
     </div>
   );
 };

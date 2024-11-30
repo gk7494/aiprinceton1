@@ -1,10 +1,18 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { DataSet, Network } from 'vis-network/standalone';
+import Slider from 'react-slick';
+import "slick-carousel/slick/slick.css"; 
+import "slick-carousel/slick/slick-theme.css";
 
 export default function AITTPage() {
     const companies = [
-      'OpenAI', 'Google', 'Waymo', 'Anyscale', 'Stanford HAI', 'ML@Berkeley'
+      { name: "OpenAI", logo: "/logos/openai.png" },
+      { name: "Google", logo: "/logos/google.png" },
+      { name: "Waymo", logo: "/logos/waymo.png" },
+      { name: "Anyscale", logo: "/logos/anyscale.png" },
+      { name: "Stanford HAI", logo: "/logos/stanfordhai.png" },
+      { name: "ML@Berkeley", logo: "/logos/mlberkeley.png" },
     ];
 
     const speakers = [
@@ -92,28 +100,183 @@ export default function AITTPage() {
         };
     }, [speakers, connections]);
 
+    // Define Leaders of 2025 AI Tiger Trek
+    const leaders2025 = [
+      {
+        name: "James Zhang",
+        role: "Class of 2025, COS",
+        image: "/officers/james_zhang.jpg",
+        description: "Leader of AI Tiger Trek 2025",
+        linkedin: "https://linkedin.com/in/jameszhang",
+      },
+      {
+        name: "Joie Zhang",
+        role: "Class of 2026, COS",
+        image: "/officers/joie_zhang.jpg",
+        description: "Leader of AI Tiger Trek 2025",
+        linkedin: "https://linkedin.com/in/joiezhang",
+      },
+      {
+        name: "Tenzing Sherpa",
+        role: "Class of 2027, COS Major",
+        image: "/officers/tenzing_sherpa.jpg",
+        description: "Leader of AI Tiger Trek 2025",
+        linkedin: "https://linkedin.com/in/tenzingsherpa",
+      },
+      {
+        name: "Kia",
+        role: "Class of 2027, Math Major",
+        image: "/officers/kia.jpg",
+        description: "Leader of AI Tiger Trek 2025",
+        linkedin: "https://linkedin.com/in/kia",
+      },
+    ];
+
+    const sliderSettings = {
+      dots: false,
+      infinite: true,
+      speed: 5000,
+      slidesToShow: 4,
+      slidesToScroll: 1,
+      autoplay: true,
+      autoplaySpeed: 0,
+      cssEase: 'linear',
+      pauseOnHover: false,
+      arrows: false,
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 3,
+          }
+        },
+        {
+          breakpoint: 600,
+          settings: {
+            slidesToShow: 2,
+          }
+        },
+        {
+          breakpoint: 480,
+          settings: {
+            slidesToShow: 1,
+          }
+        }
+      ]
+    };
+
     return (
       <main className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
         {/* Hero Section */}
         <section className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20">
-          <div className="max-w-6xl mx-auto px-8">
-            <h1 className="text-5xl font-bold mb-6">AI Tiger Trek</h1>
-            <p className="text-xl max-w-2xl">
-              Connecting Princeton students with leaders in artificial intelligence
+          <div className="max-w-6xl mx-auto px-8 text-center">
+            <h1 className="text-6xl font-extrabold mb-4">AI Tiger Trek</h1>
+            <p className="text-2xl mb-6">
+              Embark on a journey to connect with the pioneers of artificial intelligence.
             </p>
+            <button className="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-200 transition">
+              Learn More
+            </button>
           </div>
         </section>
 
         {/* What is AITT Section */}
+        <section className="py-16 px-8 bg-gray-100 dark:bg-gray-800">
+          <div className="max-w-6xl mx-auto text-center">
+            <h2 className="text-4xl font-bold mb-6 text-blue-600 dark:text-blue-400">What is AI TigerTrek (AITT)?</h2>
+            <p className="text-lg mb-8">
+              Princeton’s AI TigerTrek is a transformative experience that bridges the gap between academia and industry. 
+              By connecting students with top engineers, investors, entrepreneurs, and researchers, AITT provides a unique 
+              opportunity to engage with the pioneers shaping the future of artificial intelligence.
+            </p>
+            <p className="text-lg mb-8">
+              Our mission is to inspire and equip the next generation of leaders in AI by offering unparalleled access to 
+              insights and mentorship from the field's most influential figures.
+            </p>
+          </div>
+        </section>
+
+        {/* Partner Companies Carousel */}
         <section className="py-16 px-8">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">What is AI TigerTrek (AITT)?</h2>
-            <p className="text-lg mb-8">
-              Princeton’s AI TigerTrek is a collaboration between AI@Princeton and the Princeton 
-              Entrepreneurship Club to bring interested Princeton students to meet and talk to 
-              engineers, investors, entrepreneurs, and researchers who have made a significant 
-              impact in the ever-growing field of artificial intelligence.
-            </p>
+            <Slider {...sliderSettings}>
+              {companies.map((company, index) => (
+                <div key={index} className="flex justify-center items-center bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md">
+                  <img src={company.logo} alt={company.name} className="h-16 w-auto mx-auto" />
+                </div>
+              ))}
+            </Slider>
+          </div>
+        </section>
+
+        {/* Leaders of 2025 AI Tiger Trek Section */}
+        <section className="py-16 px-8">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl font-bold mb-6">Leaders of 2025 AI Tiger Trek</h2>
+            {/* Desktop Grid */}
+            <div className="hidden md:grid md:grid-cols-2 gap-8 md:ml-8">
+              {leaders2025.map((leader, index) => (
+                <div 
+                  key={index} 
+                  className="group bg-white/5 dark:bg-white backdrop-blur-sm rounded-xl p-6 
+                    hover:bg-white/10 dark:hover:bg-gray-50 transition-all transform hover:-translate-y-1
+                    border border-white/10 dark:border-gray-200 hover:border-princeton-orange/50
+                    relative overflow-hidden shadow-lg"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-princeton-orange/0 to-princeton-orange/5 
+                    opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="relative z-10">
+                    <div className="w-72 h-72 mx-auto mb-6">
+                      <img
+                        src={leader.image}
+                        alt={leader.name}
+                        className="w-full h-full object-cover rounded-lg"
+                      />
+                    </div>
+                    <h3 className="text-2xl font-semibold text-white dark:text-gray-900 mb-2">{leader.name}</h3>
+                    <h4 className="text-xl text-gray-300 dark:text-gray-600 mb-3">{leader.role}</h4>
+                    <p className="text-gray-400 dark:text-gray-700 mb-4">{leader.description}</p>
+                    <a
+                      href={leader.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-princeton-orange hover:text-princeton-orange-dark transition-colors"
+                    >
+                      LinkedIn Profile
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+            {/* Mobile Vertical Scroll */}
+            <div className="md:hidden space-y-6">
+              {leaders2025.map((leader, index) => (
+                <div 
+                  key={index} 
+                  className="bg-white/5 dark:bg-gray-50 backdrop-blur-sm rounded-xl p-6 
+                    border border-white/10 dark:border-gray-200"
+                >
+                  <div className="w-72 h-72 mx-auto mb-6">
+                    <img
+                      src={leader.image}
+                      alt={leader.name}
+                      className="w-full h-full object-cover rounded-lg"
+                    />
+                  </div>
+                  <h3 className="text-2xl font-semibold text-white dark:text-gray-900 mb-2">{leader.name}</h3>
+                  <h4 className="text-xl text-gray-300 dark:text-gray-600 mb-3">{leader.role}</h4>
+                  <p className="text-gray-400 dark:text-gray-700 mb-4">{leader.description}</p>
+                  <a
+                    href={leader.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-princeton-orange hover:text-princeton-orange-dark transition-colors"
+                  >
+                    LinkedIn Profile
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -138,7 +301,7 @@ export default function AITTPage() {
                   key={index}
                   className="bg-white dark:bg-gray-700 p-4 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow"
                 >
-                  {company}
+                  {company.name}
                 </div>
               ))}
             </div>
