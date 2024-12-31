@@ -1,28 +1,50 @@
-'use client'
+"use client";
 
-import { useState, useEffect } from 'react'
-import { useTheme } from 'next-themes'
+import { useEffect, useState } from 'react';
 
 export function ThemeToggle() {
-  const [mounted, setMounted] = useState(false)
-  const { theme, setTheme } = useTheme()
+  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
+    // Check local storage or system preference
+    const storedTheme = localStorage.getItem('theme');
+    if (storedTheme === 'light') {
+      document.documentElement.classList.add('dark');
+      setIsDark(true);
+    } else if (storedTheme === 'dark') {
+      document.documentElement.classList.remove('dark');
+      setIsDark(false);
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (prefersDark) {
+        document.documentElement.classList.remove('dark');
+        setIsDark(false);
+      } else {
+        document.documentElement.classList.add('dark');
+        setIsDark(true);
+      }
+    }
+  }, []);
 
-  if (!mounted) {
-    return null
-  }
+  const toggleTheme = () => {
+    if (isDark) {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'dark');
+      setIsDark(false);
+    } else {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'light');
+      setIsDark(true);
+    }
+  };
 
   return (
     <button
-      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-      className="fixed top-4 right-4 z-50 p-3 rounded-lg bg-white/10 dark:bg-gray-800 
-        backdrop-blur-sm border border-white/20 dark:border-gray-700
-        text-white dark:text-gray-900"
+      onClick={toggleTheme}
+      className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 focus:outline-none"
+      aria-label="Toggle Dark Mode"
     >
-      {theme === 'dark' ? '🌞' : '🌙'}
+      {isDark ? '☀️' : '🌙'}
     </button>
-  )
+  );
 }

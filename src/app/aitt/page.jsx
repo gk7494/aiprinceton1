@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import Slider from 'react-slick';
 import "slick-carousel/slick/slick.css"; 
 import "slick-carousel/slick/slick-theme.css";
@@ -14,7 +14,7 @@ export default function AITTPage() {
       { name: "Stanford HAI", logo: "/logos/stanfordhailogo.png" },
       { name: "ML@Berkeley", logo: "/logos/mlberkeleylogo.png"},
       { name: "General Translation", logo: "/logos/generaltranslation.png"},
-      { name: "Antrophic", logo: "/logos/antrophic.png"},
+      { name: "Anthropic", logo: "/logos/anthropic.png"},
     ];
 
     const speakers = [
@@ -23,7 +23,7 @@ export default function AITTPage() {
       { id: 3, name: "Jason Wei", affiliation: "OpenAI", website: "https://www.jasonwei.net/", picture: "/AITT/speakers/jason-wei.jpg" },
       { id: 4, name: "Jared Kaplan", affiliation: "Anthropic", website: "https://www.linkedin.com/in/jared-kaplan-645843213/", picture: "/AITT/speakers/jared-kaplan.jpg" },
       { id: 5, name: "Nat Friedman", affiliation: "Former CEO of GitHub", website: "https://nat.github.io/hello/", picture: "/AITT/speakers/nat-friedman.jpg" },
-      { id: 6, name: "Buck Shlgeris", affiliation: "CTO of Redwood Research", website: "https://linkedin.com/in/buck-shlegeris-a2b89386/", picture: "/AITT/speakers/buck-shlegeris.jpg" },
+      { id: 6, name: "Buck Shlegeris", affiliation: "CTO of Redwood Research", website: "https://linkedin.com/in/buck-shlegeris-a2b89386/", picture: "/AITT/speakers/buck-shlegeris.jpg" },
       { id: 7, name: "Ankush Gola", affiliation: "Co-founder of LangChain", website: "https://www.ankushgola.com/", picture: "/AITT/speakers/ankush-gola.jpg" },
       { id: 8, name: "Jascha-Sohl Dickstein", affiliation: "Google Brain", website: "https://sohldickstein.com/", picture: "/AITT/speakers/jascha-sohl-dickstein.jpg" },
       { id: 9, name: "Dragomir Anguelov", affiliation: "Director at Waymo", website: "https://www.linkedin.com/in/dragomiranguelov/", picture: "/AITT/speakers/dragomir-anguelov.jpg" },
@@ -34,50 +34,45 @@ export default function AITTPage() {
       { id: 14, name: "Sam Liang", affiliation: "CEO of Otter.ai", website: "https://www.linkedin.com/in/samliang/", picture: "/AITT/speakers/sam-liang.jpg" },
     ];
 
-   
-
     const galleryImages = [
       { src: "/AITT/events/abhishek.jpg", alt: "With Abhishek Das at Salesforce Park!" },
       { src: "/AITT/events/lishali.png", alt: "Dinner with Lisha Li from Rosebud AI and Slater Stich from Bain Capital Ventures." },
       { src: "/AITT/events/nuro.gif", alt: "Perception presentation at Nuro." },
-      { src: "/AITT/events/waymo.jpg", alt: "With Dragomir Anguelov at Waymos headquarters, in front of a self-driving car." },
+      { src: "/AITT/events/waymo.jpg", alt: "With Dragomir Anguelov at Waymo's headquarters, in front of a self-driving car." },
       { src: "/AITT/events/noambrown.jpg", alt: "With Noam Brown from OpenAI at a coffee shop." },
       { src: "/AITT/events/jerryliu.jpg", alt: "Meeting with Jerry Liu from Llama." },
       { src: "/AITT/events/hanlintang.gif", alt: "Our group at Databricks' office with Hanlin Tang." },
       { src: "/AITT/events/sebastianthrun.jpg", alt: "Our group in conversation with Sebastian Thrun at Salesforce Park." },
     ];
 
-   
-
-    // Define Leaders of 2025 AI Tiger Trek
     const leaders2025 = [
       {
         name: "James Zhang",
         role: "Class of 2025, COS",
         image: "/officers/james_zhang.jpg",
         description: "Leader of AI Tiger Trek 2025",
-        linkedin: "https://linkedin.com/in/jameszhang",
+        linkedin: "https://www.linkedin.com/in/jzhang512/",
       },
       {
         name: "Joie Zhang",
         role: "Class of 2026, COS",
         image: "/officers/joie.jpg",
         description: "Leader of AI Tiger Trek 2025",
-        linkedin: "https://linkedin.com/in/joiezhang",
+        linkedin: "https://www.linkedin.com/in/joie-zhang/",
       },
       {
         name: "Tenzing Sherpa",
         role: "Class of 2027, COS Major",
         image: "/officers/Tenzing.jpg",
         description: "Leader of AI Tiger Trek 2025",
-        linkedin: "https://linkedin.com/in/tenzingsherpa",
+        linkedin: "https://www.linkedin.com/in/tenzingsherpaa/",
       },
       {
         name: "Kia",
         role: "Class of 2027, Math Major",
         image: "/officers/kia.jpg",
         description: "Leader of AI Tiger Trek 2025",
-        linkedin: "https://linkedin.com/in/kia",
+        linkedin: "https://www.linkedin.com/in/kia-ghods/",
       },
     ];
 
@@ -154,7 +149,7 @@ export default function AITTPage() {
               {companies.map((company, index) => (
                 <div 
                   key={index} 
-                  className="flex justify-center items-center bg-white dark:bg-gray-700 p-4 rounded-lg shadow-md transition-colors"
+                  className="flex justify-center items-center bg-white dark:bg-gray-700 p-6 rounded-lg shadow-md transition-colors"
                 >
                   <Image 
                     src={company.logo} 
@@ -169,23 +164,7 @@ export default function AITTPage() {
           </div>
         </section>
 
-         {/* What is AITT Section */}
-         <section className="py-16 px-8 bg-gray-100 dark:bg-gray-800">
-          <div className="max-w-6xl mx-auto text-center">
-            <h2 className="text-4xl font-bold mb-6 text-blue-600 dark:text-blue-400">What is AI TigerTrek (AITT)?</h2>
-            <p className="text-lg mb-8">
-              Princeton&apos;s AI TigerTrek is a transformative experience that bridges the gap between academia and industry. 
-              By connecting students with top engineers, investors, entrepreneurs, and researchers, AITT provides a unique 
-              opportunity to engage with the pioneers shaping the future of artificial intelligence.
-            </p>
-            <p className="text-lg mb-8">
-              Our mission is to inspire and equip the next generation of leaders in AI by offering unparalleled access to 
-              insights and mentorship from the field&apos;s most influential figures.
-            </p>
-          </div>
-        </section>
-
-        {/* Directors Section */}
+        {/* Leaders of 2025 AI Tiger Trek Section */}
         <section className="py-16 px-8">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">Leaders of 2025 AI Tiger Trek</h2>
@@ -213,22 +192,21 @@ export default function AITTPage() {
           </div>
         </section>
 
-        {/* Photo Gallery Section */}
-        <section className="bg-gray-50 dark:bg-gray-800 py-16 px-8">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">AITT 2024 Pictures</h2>
-            <p className="text-lg mb-8">Below are highlights from the AITT 2024 trip!</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {galleryImages.map((image, index) => (
-                <div key={index} className="bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-md">
-                  <Image src={image.src} alt={image.alt} className="w-full h-auto" width={300} height={200} />
-                  <p className="p-2 text-center text-gray-600">{image.alt}</p>
-                </div>
-              ))}
-            </div>
+        {/* What is AITT Section */}
+        <section className="py-16 px-8 bg-gray-100 dark:bg-gray-800">
+          <div className="max-w-6xl mx-auto text-center">
+            <h2 className="text-4xl font-bold mb-6 text-blue-600 dark:text-blue-400">What is AI TigerTrek (AITT)?</h2>
+            <p className="text-lg mb-8">
+              Princeton&apos;s AI TigerTrek is a transformative experience that bridges the gap between academia and industry. 
+              By connecting students with top engineers, investors, entrepreneurs, and researchers, AITT provides a unique 
+              opportunity to engage with the pioneers shaping the future of artificial intelligence.
+            </p>
+            <p className="text-lg mb-8">
+              Our mission is to inspire and equip the next generation of leaders in AI by offering unparalleled access to 
+              insights and mentorship from the field&apos;s most influential figures.
+            </p>
           </div>
         </section>
-
 
         {/* 2023 Trek Section */}
         <section className="bg-gray-50 dark:bg-gray-800 py-16 px-8">
@@ -251,7 +229,14 @@ export default function AITTPage() {
                   key={index}
                   className="bg-white dark:bg-gray-700 p-4 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow"
                 >
-                  {company.name}
+                  <Image 
+                    src={company.logo} 
+                    alt={company.name} 
+                    width={80} 
+                    height={80} 
+                    className="mx-auto mb-2" 
+                  />
+                  <p className="text-gray-800 dark:text-gray-200">{company.name}</p>
                 </div>
               ))}
             </div>
@@ -263,40 +248,51 @@ export default function AITTPage() {
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">Speakers</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-              {paginatedSpeakers.map((speaker, index) => (
-                <a 
-                  key={index} 
-                  href={speaker.website} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="block bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md"
-                >
-                  <div className="flex items-center space-x-4">
-                    <Image src={speaker.picture} alt={speaker.name} width={128} height={128} className="rounded-lg" />
-                    <div>
-                      <h3 className="text-xl font-semibold">{speaker.name}</h3>
-                      <p className="text-gray-600 dark:text-gray-400">{speaker.affiliation}</p>
-                      <p className="text-gray-500 dark:text-gray-300">@{speaker.name.replace(/\s+/g, '').toLowerCase()}</p>
+              {paginatedSpeakers.map((speaker, index) => {
+                let domain = '';
+                try {
+                  const url = new URL(speaker.website);
+                  domain = url.hostname.replace('www.', '');
+                } catch (error) {
+                  console.error(`Invalid URL for speaker ${speaker.name}: ${speaker.website}`);
+                }
+
+                return (
+                  <a 
+                    key={index} 
+                    href={speaker.website} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="block bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                  >
+                    <div className="flex items-center space-x-4">
+                      <Image src={speaker.picture} alt={speaker.name} width={128} height={128} className="rounded-lg object-cover" />
+                      <div>
+                        <h3 className="text-xl font-semibold">{speaker.name}</h3>
+                        <p className="text-gray-600 dark:text-gray-400">{speaker.affiliation}</p>
+                        <p className="text-gray-500 dark:text-gray-300">@{speaker.name.replace(/\s+/g, '').toLowerCase()}</p>
+                        {domain && <p className="text-blue-500 dark:text-blue-400">{domain}</p>}
+                      </div>
                     </div>
-                  </div>
-                  <p className="mt-4 text-gray-700 dark:text-gray-300">
-                    {/* Add a brief description or quote from the speaker here */}
-                  </p>
-                </a>
-              ))}
+                    <p className="mt-4 text-gray-700 dark:text-gray-300">
+                      {/* Add a brief description or quote from the speaker here */}
+                    </p>
+                  </a>
+                );
+              })}
             </div>
             <div className="flex justify-between mt-8">
               <button 
                 onClick={handlePrevPage} 
                 disabled={currentPage === 0} 
-                className="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg disabled:opacity-50"
+                className="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg disabled:opacity-50 transition-colors"
               >
                 Previous
               </button>
               <button 
                 onClick={handleNextPage} 
                 disabled={(currentPage + 1) * speakersPerPage >= speakers.length} 
-                className="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg disabled:opacity-50"
+                className="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg disabled:opacity-50 transition-colors"
               >
                 Next
               </button>
@@ -304,9 +300,22 @@ export default function AITTPage() {
           </div>
         </section>
 
-       
+        {/* Photo Gallery Section */}
+        <section className="bg-gray-50 dark:bg-gray-800 py-16 px-8">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl font-bold mb-6">AITT 2024 Pictures</h2>
+            <p className="text-lg mb-8">Below are highlights from the AITT 2024 trip!</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {galleryImages.map((image, index) => (
+                <div key={index} className="bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-md">
+                  <Image src={image.src} alt={image.alt} className="w-full h-auto" width={300} height={200} />
+                  <p className="p-2 text-center text-gray-600 dark:text-gray-300">{image.alt}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        
         {/* CTA Section */}
         <section className="py-16 px-8 text-center">
           <div className="max-w-6xl mx-auto">
