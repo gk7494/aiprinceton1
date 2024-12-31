@@ -1,6 +1,5 @@
 'use client';
-import { useEffect, useRef } from 'react';
-import { DataSet, Network } from 'vis-network/standalone';
+import { useEffect, useRef, useState } from 'react';
 import Slider from 'react-slick';
 import "slick-carousel/slick/slick.css"; 
 import "slick-carousel/slick/slick-theme.css";
@@ -9,97 +8,46 @@ import Image from 'next/image';
 export default function AITTPage() {
     const companies = [
       { name: "OpenAI", logo: "/logos/openai.png" },
-      { name: "Google", logo: "/logos/google.png" },
-      { name: "Waymo", logo: "/logos/waymo.png" },
-      { name: "Anyscale", logo: "/logos/anyscale.png" },
-      { name: "Stanford HAI", logo: "/logos/stanfordhai.png" },
-      { name: "ML@Berkeley", logo: "/logos/mlberkeley.png" },
+      { name: "Google", logo: "/logos/googlelogo.png" },
+      { name: "Waymo", logo: "/logos/waymologo.png" },
+      { name: "Anyscale", logo: "/logos/anyscalelogo.png"},
+      { name: "Stanford HAI", logo: "/logos/stanfordhailogo.png" },
+      { name: "ML@Berkeley", logo: "/logos/mlberkeleylogo.png"},
+      { name: "General Translation", logo: "/logos/generaltranslation.png"},
+      { name: "Antrophic", logo: "/logos/antrophic.png"},
     ];
 
     const speakers = [
-      { id: 1, name: "Fei-Fei Li", affiliation: "Stanford HAI" },
-      { id: 2, name: "David Dohan", affiliation: "OpenAI" },
-      { id: 3, name: "Jason Wei", affiliation: "OpenAI" },
-      { id: 4, name: "Jared Kaplan", affiliation: "Anthropic" },
-      { id: 5, name: "Nat Friedman", affiliation: "Former CEO of GitHub" },
-      { id: 6, name: "Buck Shlgeris", affiliation: "CTO of Redwood Research" },
-      { id: 7, name: "Ankush Gola", affiliation: "Co-founder of LangChain" },
-      { id: 8, name: "Jascha-Sohl Dickstein", affiliation: "Google Brain" },
-      { id: 9, name: "Dragomir Anguelov", affiliation: "Director at Waymo" },
-      { id: 10, name: "Tim Shi", affiliation: "Co-founder and CTO at Cresta" },
-      { id: 11, name: "Robert Nishihara", affiliation: "Founder and CEO of Anyscale" },
-      { id: 12, name: "James Currier", affiliation: "Founding Partner of NFX" },
-      { id: 13, name: "Jay Chia", affiliation: "CEO of Eventual" },
-      { id: 14, name: "Sam Liang", affiliation: "CEO of Otter.ai" },
+      { id: 1, name: "Fei-Fei Li", affiliation: "Stanford HAI", website: "https://engineering.stanford.edu/people/fei-fei-li", picture: "/AITT/speakers/fei-fei-li.jpg" },
+      { id: 2, name: "David Dohan", affiliation: "OpenAI", website: "https://www.ddohan.com/", picture: "/AITT/speakers/david-dohan.jpg" },
+      { id: 3, name: "Jason Wei", affiliation: "OpenAI", website: "https://www.jasonwei.net/", picture: "/AITT/speakers/jason-wei.jpg" },
+      { id: 4, name: "Jared Kaplan", affiliation: "Anthropic", website: "https://www.linkedin.com/in/jared-kaplan-645843213/", picture: "/AITT/speakers/jared-kaplan.jpg" },
+      { id: 5, name: "Nat Friedman", affiliation: "Former CEO of GitHub", website: "https://nat.github.io/hello/", picture: "/AITT/speakers/nat-friedman.jpg" },
+      { id: 6, name: "Buck Shlgeris", affiliation: "CTO of Redwood Research", website: "https://linkedin.com/in/buck-shlegeris-a2b89386/", picture: "/AITT/speakers/buck-shlegeris.jpg" },
+      { id: 7, name: "Ankush Gola", affiliation: "Co-founder of LangChain", website: "https://www.ankushgola.com/", picture: "/AITT/speakers/ankush-gola.jpg" },
+      { id: 8, name: "Jascha-Sohl Dickstein", affiliation: "Google Brain", website: "https://sohldickstein.com/", picture: "/AITT/speakers/jascha-sohl-dickstein.jpg" },
+      { id: 9, name: "Dragomir Anguelov", affiliation: "Director at Waymo", website: "https://www.linkedin.com/in/dragomiranguelov/", picture: "/AITT/speakers/dragomir-anguelov.jpg" },
+      { id: 10, name: "Tim Shi", affiliation: "Co-founder and CTO at Cresta", website: "https://www.linkedin.com/in/tianlinshi/", picture: "/AITT/speakers/tim-shi.jpg" },
+      { id: 11, name: "Robert Nishihara", affiliation: "Founder and CEO of Anyscale", website: "https://www.robertnishihara.com/", picture: "/AITT/speakers/robert-nishihara.jpg" },
+      { id: 12, name: "James Currier", affiliation: "Founding Partner of NFX", website: "https://www.linkedin.com/in/jamescurrier/", picture: "/AITT/speakers/james-currier.jpg" },
+      { id: 13, name: "Jay Chia", affiliation: "CEO of Eventual", website: "https://www.jaychia.com/about/", picture: "/AITT/speakers/jay-chia.jpg" },
+      { id: 14, name: "Sam Liang", affiliation: "CEO of Otter.ai", website: "https://www.linkedin.com/in/samliang/", picture: "/AITT/speakers/sam-liang.jpg" },
     ];
 
-    // Hypothetical connections between speakers
-    const connections = [
-      { from: 1, to: 2 }, // Fei-Fei Li knows David Dohan
-      { from: 1, to: 4 }, // Fei-Fei Li knows Jared Kaplan
-      { from: 2, to: 3 }, // David Dohan knows Jason Wei
-      { from: 3, to: 4 }, // Jason Wei knows Jared Kaplan
-      { from: 5, to: 6 }, // Nat Friedman knows Buck Shlgeris
-      { from: 7, to: 8 }, // Ankush Gola knows Jascha-Sohl Dickstein
-      { from: 9, to: 10 }, // Dragomir Anguelov knows Tim Shi
-      { from: 11, to: 12 }, // Robert Nishihara knows James Currier
-      { from: 13, to: 14 }, // Jay Chia knows Sam Liang
-      // Add more connections as needed
-    ];
+   
 
     const galleryImages = [
-      { src: "/images/nuro1.jpg", alt: "With Abhishek Das at Salesforce Park!" },
-      { src: "/images/nuro2.jpg", alt: "Dinner with Lisha Li from Rosebud AI and Slater Stich from Bain Capital Ventures." },
-      { src: "/images/nuro3.jpg", alt: "Perception presentation at Nuro." },
-      { src: "/images/nuro4.jpg", alt: "With Dragomir Anguelov at Waymo&apos;s headquarters, in front of a self-driving car." },
-      { src: "/images/nuro5.jpg", alt: "With Noam Brown from OpenAI at a coffee shop." },
-      { src: "/images/nuro6.jpg", alt: "Meeting with Jerry Liu from Llama." },
-      { src: "/images/nuro7.jpg", alt: "Our group at Databricks&apos; office with Hanlin Tang." },
-      { src: "/images/nuro8.jpg", alt: "Our group in conversation with Sebastian Thrun at Salesforce Park." },
+      { src: "/AITT/events/abhishek.jpg", alt: "With Abhishek Das at Salesforce Park!" },
+      { src: "/AITT/events/lishali.png", alt: "Dinner with Lisha Li from Rosebud AI and Slater Stich from Bain Capital Ventures." },
+      { src: "/AITT/events/nuro.gif", alt: "Perception presentation at Nuro." },
+      { src: "/AITT/events/waymo.jpg", alt: "With Dragomir Anguelov at Waymos headquarters, in front of a self-driving car." },
+      { src: "/AITT/events/noambrown.jpg", alt: "With Noam Brown from OpenAI at a coffee shop." },
+      { src: "/AITT/events/jerryliu.jpg", alt: "Meeting with Jerry Liu from Llama." },
+      { src: "/AITT/events/hanlintang.gif", alt: "Our group at Databricks' office with Hanlin Tang." },
+      { src: "/AITT/events/sebastianthrun.jpg", alt: "Our group in conversation with Sebastian Thrun at Salesforce Park." },
     ];
 
-    const graphRef = useRef(null);
-
-    useEffect(() => {
-        const nodes = new DataSet(
-            speakers.map(speaker => ({
-                id: speaker.id,
-                label: speaker.name,
-                title: speaker.affiliation,
-                shape: 'dot',
-                color: '#6a6a6a'
-            }))
-        );
-
-        const edges = new DataSet(connections);
-
-        const data = { nodes, edges };
-        const options = {
-            layout: {
-                hierarchical: false,
-            },
-            physics: {
-                enabled: false, // Disable physics to prevent zooming and panning
-            },
-            interaction: {
-                zoomView: false, // Disable zooming
-                dragView: false, // Disable dragging the view
-            },
-            nodes: {
-                font: {
-                    size: 14,
-                },
-            },
-            height: '400px', // Set a fixed height for the graph
-            width: '100%', // Set width to 100% of the container
-        };
-
-        const network = new Network(graphRef.current, data, options);
-
-        return () => {
-            network.destroy();
-        };
-    }, []);
+   
 
     // Define Leaders of 2025 AI Tiger Trek
     const leaders2025 = [
@@ -113,14 +61,14 @@ export default function AITTPage() {
       {
         name: "Joie Zhang",
         role: "Class of 2026, COS",
-        image: "/officers/joie_zhang.jpg",
+        image: "/officers/joie.jpg",
         description: "Leader of AI Tiger Trek 2025",
         linkedin: "https://linkedin.com/in/joiezhang",
       },
       {
         name: "Tenzing Sherpa",
         role: "Class of 2027, COS Major",
-        image: "/officers/tenzing_sherpa.jpg",
+        image: "/officers/Tenzing.jpg",
         description: "Leader of AI Tiger Trek 2025",
         linkedin: "https://linkedin.com/in/tenzingsherpa",
       },
@@ -166,23 +114,63 @@ export default function AITTPage() {
       ]
     };
 
+    const [currentPage, setCurrentPage] = useState(0);
+    const speakersPerPage = 6;
+
+    const handleNextPage = () => {
+        if ((currentPage + 1) * speakersPerPage < speakers.length) {
+            setCurrentPage(currentPage + 1);
+        }
+    };
+
+    const handlePrevPage = () => {
+        if (currentPage > 0) {
+            setCurrentPage(currentPage - 1);
+        }
+    };
+
+    const paginatedSpeakers = speakers.slice(
+        currentPage * speakersPerPage,
+        (currentPage + 1) * speakersPerPage
+    );
+
     return (
       <main className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20">
+        <section className="bg-gradient-to-r from-orange-600 to-black text-white py-20">
           <div className="max-w-6xl mx-auto px-8 text-center">
+            <Image src="/logos/aittLogo.png" alt="AITT Logo" width={250} height={250} className="mx-auto mb-4" />
             <h1 className="text-6xl font-extrabold mb-4">AI Tiger Trek</h1>
             <p className="text-2xl mb-6">
               Embark on a journey to connect with the pioneers of artificial intelligence.
             </p>
-            <button className="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-200 transition">
-              Learn More
-            </button>
           </div>
         </section>
 
-        {/* What is AITT Section */}
-        <section className="py-16 px-8 bg-gray-100 dark:bg-gray-800">
+        {/* Partner Companies Carousel */}
+        <section className="py-16 px-8">
+          <div className="max-w-6xl mx-auto">
+            <Slider {...sliderSettings}>
+              {companies.map((company, index) => (
+                <div 
+                  key={index} 
+                  className="flex justify-center items-center bg-white dark:bg-gray-700 p-4 rounded-lg shadow-md transition-colors"
+                >
+                  <Image 
+                    src={company.logo} 
+                    alt={company.name} 
+                    className="h-20 w-auto mx-auto"
+                    width={80}
+                    height={80} 
+                  />
+                </div>
+              ))}
+            </Slider>
+          </div>
+        </section>
+
+         {/* What is AITT Section */}
+         <section className="py-16 px-8 bg-gray-100 dark:bg-gray-800">
           <div className="max-w-6xl mx-auto text-center">
             <h2 className="text-4xl font-bold mb-6 text-blue-600 dark:text-blue-400">What is AI TigerTrek (AITT)?</h2>
             <p className="text-lg mb-8">
@@ -197,89 +185,50 @@ export default function AITTPage() {
           </div>
         </section>
 
-        {/* Partner Companies Carousel */}
-        <section className="py-16 px-8">
-          <div className="max-w-6xl mx-auto">
-            <Slider {...sliderSettings}>
-              {companies.map((company, index) => (
-                <div key={index} className="flex justify-center items-center bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md">
-                  <Image src={company.logo} alt={company.name} className="h-16 w-auto mx-auto" width={64} height={64} />
-                </div>
-              ))}
-            </Slider>
-          </div>
-        </section>
-
-        {/* Leaders of 2025 AI Tiger Trek Section */}
+        {/* Directors Section */}
         <section className="py-16 px-8">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">Leaders of 2025 AI Tiger Trek</h2>
-            {/* Desktop Grid */}
-            <div className="hidden md:grid md:grid-cols-2 gap-8 md:ml-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-8">
               {leaders2025.map((leader, index) => (
-                <div 
-                  key={index} 
-                  className="group bg-white/5 dark:bg-white backdrop-blur-sm rounded-xl p-6 
-                    hover:bg-white/10 dark:hover:bg-gray-50 transition-all transform hover:-translate-y-1
-                    border border-white/10 dark:border-gray-200 hover:border-princeton-orange/50
-                    relative overflow-hidden shadow-lg"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-princeton-orange/0 to-princeton-orange/5 
-                    opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="relative z-10">
-                    <div className="w-72 h-72 mx-auto mb-6">
-                      <img
-                        src={leader.image}
-                        alt={leader.name}
-                        className="w-full h-full object-cover rounded-lg"
-                      />
-                    </div>
-                    <h3 className="text-2xl font-semibold text-white dark:text-gray-900 mb-2">{leader.name}</h3>
-                    <h4 className="text-xl text-gray-300 dark:text-gray-600 mb-3">{leader.role}</h4>
-                    <p className="text-gray-400 dark:text-gray-700 mb-4">{leader.description}</p>
-                    <a
-                      href={leader.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-princeton-orange hover:text-princeton-orange-dark transition-colors"
-                    >
-                      LinkedIn Profile
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-            {/* Mobile Vertical Scroll */}
-            <div className="md:hidden space-y-6">
-              {leaders2025.map((leader, index) => (
-                <div 
-                  key={index} 
-                  className="bg-white/5 dark:bg-gray-50 backdrop-blur-sm rounded-xl p-6 
-                    border border-white/10 dark:border-gray-200"
-                >
-                  <div className="w-72 h-72 mx-auto mb-6">
-                    <img
-                      src={leader.image}
-                      alt={leader.name}
-                      className="w-full h-full object-cover rounded-lg"
+                <div key={index} className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md flex flex-col items-center">
+                  <div className="flex-shrink-0 w-full h-5/9 mb-4">
+                    <Image 
+                      src={leader.image} 
+                      alt={leader.name} 
+                      width={300} 
+                      height={300} 
+                      className="object-cover w-full h-full rounded-lg" 
                     />
                   </div>
-                  <h3 className="text-2xl font-semibold text-white dark:text-gray-900 mb-2">{leader.name}</h3>
-                  <h4 className="text-xl text-gray-300 dark:text-gray-600 mb-3">{leader.role}</h4>
-                  <p className="text-gray-400 dark:text-gray-700 mb-4">{leader.description}</p>
-                  <a
-                    href={leader.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-princeton-orange hover:text-princeton-orange-dark transition-colors"
-                  >
-                    LinkedIn Profile
-                  </a>
+                  <div className="flex-grow flex flex-col items-center">
+                    <h3 className="text-xl font-semibold">{leader.name}</h3>
+                    <p className="text-gray-600 dark:text-gray-400">{leader.role}</p>
+                    <p className="text-gray-500 dark:text-gray-300">{leader.description}</p>
+                    <a href={leader.linkedin} className="text-blue-500 dark:text-blue-400 mt-2 block">LinkedIn</a>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </section>
+
+        {/* Photo Gallery Section */}
+        <section className="bg-gray-50 dark:bg-gray-800 py-16 px-8">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl font-bold mb-6">AITT 2024 Pictures</h2>
+            <p className="text-lg mb-8">Below are highlights from the AITT 2024 trip!</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {galleryImages.map((image, index) => (
+                <div key={index} className="bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-md">
+                  <Image src={image.src} alt={image.alt} className="w-full h-auto" width={300} height={200} />
+                  <p className="p-2 text-center text-gray-600">{image.alt}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
 
         {/* 2023 Trek Section */}
         <section className="bg-gray-50 dark:bg-gray-800 py-16 px-8">
@@ -309,30 +258,55 @@ export default function AITTPage() {
           </div>
         </section>
 
-        {/* Speakers Graph Section */}
+        {/* Speakers Grid Section with Pagination */}
         <section className="py-16 px-8">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">Speakers List</h2>
-            <div ref={graphRef} style={{ height: '400px', width: '100%' }}></div>
-          </div>
-        </section>
-
-        {/* Photo Gallery Section */}
-        <section className="bg-gray-50 dark:bg-gray-800 py-16 px-8">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">AITT 2024 Pictures</h2>
-            <p className="text-lg mb-8">Below are highlights from the AITT 2024 trip!</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {galleryImages.map((image, index) => (
-                <div key={index} className="bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-md">
-                  <Image src={image.src} alt={image.alt} className="w-full h-auto" width={300} height={200} />
-                  <p className="p-2 text-center text-gray-600">{image.alt}</p>
-                </div>
+            <h2 className="text-3xl font-bold mb-6">Speakers</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+              {paginatedSpeakers.map((speaker, index) => (
+                <a 
+                  key={index} 
+                  href={speaker.website} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="block bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md"
+                >
+                  <div className="flex items-center space-x-4">
+                    <Image src={speaker.picture} alt={speaker.name} width={128} height={128} className="rounded-lg" />
+                    <div>
+                      <h3 className="text-xl font-semibold">{speaker.name}</h3>
+                      <p className="text-gray-600 dark:text-gray-400">{speaker.affiliation}</p>
+                      <p className="text-gray-500 dark:text-gray-300">@{speaker.name.replace(/\s+/g, '').toLowerCase()}</p>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-gray-700 dark:text-gray-300">
+                    {/* Add a brief description or quote from the speaker here */}
+                  </p>
+                </a>
               ))}
+            </div>
+            <div className="flex justify-between mt-8">
+              <button 
+                onClick={handlePrevPage} 
+                disabled={currentPage === 0} 
+                className="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg disabled:opacity-50"
+              >
+                Previous
+              </button>
+              <button 
+                onClick={handleNextPage} 
+                disabled={(currentPage + 1) * speakersPerPage >= speakers.length} 
+                className="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg disabled:opacity-50"
+              >
+                Next
+              </button>
             </div>
           </div>
         </section>
 
+       
+
+        
         {/* CTA Section */}
         <section className="py-16 px-8 text-center">
           <div className="max-w-6xl mx-auto">
