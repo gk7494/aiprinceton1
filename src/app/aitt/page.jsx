@@ -17,6 +17,30 @@ export default function AITTPage() {
       { name: "Anthropic", logo: "/logos/anthropic.png"},
     ];
 
+    const sponsors = {
+      platinum: [
+        { 
+          name: "General Translation",
+          logo: "/logos/generaltranslation.png",
+          description: "A pioneering company in AI-powered language translation and cross-cultural communication solutions, making global connections seamless and accessible."
+        }
+      ],
+      gold: [
+        {
+          name: "Jane Street",
+          logo: "/logos/janestreet.png",
+          description: "A global proprietary trading firm that combines sophisticated technology and a scientific approach to problem solving to deliver innovative solutions in quantitative trading."
+        }
+      ],
+      silver: [
+        {
+          name: "Princeton University",
+          logo: "/logos/princeton.png",
+          description: "A world-renowned research university committed to undergraduate education, fostering innovation and interdisciplinary collaboration in artificial intelligence and beyond."
+        }
+      ]
+    };
+
     const speakers = [
       { id: 1, name: "Fei-Fei Li", affiliation: "Stanford HAI", website: "https://engineering.stanford.edu/people/fei-fei-li", picture: "/AITT/speakers/fei-fei-li.jpg" },
       { id: 2, name: "David Dohan", affiliation: "OpenAI", website: "https://www.ddohan.com/", picture: "/AITT/speakers/david-dohan.jpg" },
@@ -161,6 +185,90 @@ export default function AITTPage() {
                 </div>
               ))}
             </Slider>
+          </div>
+        </section>
+
+        {/* Sponsors Section */}
+        <section className="py-16 px-8 bg-gray-50 dark:bg-gray-800">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-4xl font-bold text-center mb-12">Our Sponsors</h2>
+            
+            <div className="flex flex-col md:flex-row gap-8">
+              {/* Platinum Sponsors Column */}
+              <div className="flex-1">
+                <h3 className="text-2xl font-semibold mb-6 text-center">
+                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-gray-500 to-gray-300">
+                    Platinum Sponsors
+                  </span>
+                </h3>
+                <div className="flex flex-col gap-6">
+                  {sponsors.platinum.map((sponsor, index) => (
+                    <div key={index} className="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg border border-gray-200 dark:border-gray-600">
+                      <div className="flex items-center justify-center h-32 mb-4">
+                        <Image 
+                          src={sponsor.logo} 
+                          alt={sponsor.name} 
+                          width={200} 
+                          height={100} 
+                          className="object-contain"
+                        />
+                      </div>
+                      <p className="text-center text-sm text-gray-600 dark:text-gray-300">{sponsor.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Gold Sponsors Column */}
+              <div className="flex-1">
+                <h3 className="text-2xl font-semibold mb-6 text-center">
+                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-yellow-300">
+                    Gold Sponsors
+                  </span>
+                </h3>
+                <div className="flex flex-col gap-6">
+                  {sponsors.gold.map((sponsor, index) => (
+                    <div key={index} className="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg">
+                      <div className="flex items-center justify-center h-32 mb-4">
+                        <Image 
+                          src={sponsor.logo} 
+                          alt={sponsor.name} 
+                          width={160} 
+                          height={80} 
+                          className="object-contain"
+                        />
+                      </div>
+                      <p className="text-center text-sm text-gray-600 dark:text-gray-300">{sponsor.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Silver Sponsors Column */}
+              <div className="flex-1">
+                <h3 className="text-2xl font-semibold mb-6 text-center">
+                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-gray-400 to-gray-300">
+                    Silver Sponsors
+                  </span>
+                </h3>
+                <div className="flex flex-col gap-6">
+                  {sponsors.silver.map((sponsor, index) => (
+                    <div key={index} className="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg">
+                      <div className="flex items-center justify-center h-32 mb-4">
+                        <Image 
+                          src={sponsor.logo} 
+                          alt={sponsor.name} 
+                          width={160} 
+                          height={80} 
+                          className="object-contain"
+                        />
+                      </div>
+                      <p className="text-center text-sm text-gray-600 dark:text-gray-300">{sponsor.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
