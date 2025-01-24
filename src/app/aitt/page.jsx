@@ -154,7 +154,7 @@ export default function AITTPage() {
     );
 
     return (
-      <main className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+      <main className="min-h-screen bg-white text-gray-900">
         {/* Hero Section */}
         <section className="bg-gradient-to-r from-orange-600 to-black text-white py-20">
           <div className="max-w-6xl mx-auto px-8 text-center">
@@ -173,7 +173,7 @@ export default function AITTPage() {
               {companies.map((company, index) => (
                 <div 
                   key={index} 
-                  className="flex justify-center items-center bg-white dark:bg-gray-700 p-6 rounded-lg shadow-md transition-colors"
+                  className="flex justify-center items-center bg-white p-6 rounded-lg shadow-md transition-colors"
                 >
                   <Image 
                     src={company.logo} 
@@ -189,7 +189,7 @@ export default function AITTPage() {
         </section>
 
         {/* Sponsors Section */}
-        <section className="py-16 px-8 bg-gray-50 dark:bg-gray-800">
+        <section className="py-16 px-8 bg-gray-50">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-4xl font-bold text-center mb-12">Our Sponsors</h2>
             
@@ -197,13 +197,13 @@ export default function AITTPage() {
               {/* Platinum Sponsors Column */}
               <div className="flex-1">
                 <h3 className="text-2xl font-semibold mb-6 text-center">
-                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-gray-500 to-gray-300">
+                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-gray-600 to-gray-400">
                     Platinum Sponsors
                   </span>
                 </h3>
                 <div className="flex flex-col gap-6">
                   {sponsors.platinum.map((sponsor, index) => (
-                    <div key={index} className="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg border border-gray-200 dark:border-gray-600">
+                    <div key={index} className="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
                       <div className="flex items-center justify-center h-32 mb-4">
                         <Image 
                           src={sponsor.logo} 
@@ -213,7 +213,7 @@ export default function AITTPage() {
                           className="object-contain"
                         />
                       </div>
-                      <p className="text-center text-sm text-gray-600 dark:text-gray-300">{sponsor.description}</p>
+                      <p className="text-center text-sm text-gray-600">{sponsor.description}</p>
                     </div>
                   ))}
                 </div>
@@ -228,7 +228,7 @@ export default function AITTPage() {
                 </h3>
                 <div className="flex flex-col gap-6">
                   {sponsors.gold.map((sponsor, index) => (
-                    <div key={index} className="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg">
+                    <div key={index} className="bg-white p-6 rounded-lg shadow-lg">
                       <div className="flex items-center justify-center h-32 mb-4">
                         <Image 
                           src={sponsor.logo} 
@@ -238,7 +238,7 @@ export default function AITTPage() {
                           className="object-contain"
                         />
                       </div>
-                      <p className="text-center text-sm text-gray-600 dark:text-gray-300">{sponsor.description}</p>
+                      <p className="text-center text-sm text-gray-600">{sponsor.description}</p>
                     </div>
                   ))}
                 </div>
@@ -253,7 +253,7 @@ export default function AITTPage() {
                 </h3>
                 <div className="flex flex-col gap-6">
                   {sponsors.silver.map((sponsor, index) => (
-                    <div key={index} className="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg">
+                    <div key={index} className="bg-white p-6 rounded-lg shadow-lg">
                       <div className="flex items-center justify-center h-32 mb-4">
                         <Image 
                           src={sponsor.logo} 
@@ -263,7 +263,7 @@ export default function AITTPage() {
                           className="object-contain"
                         />
                       </div>
-                      <p className="text-center text-sm text-gray-600 dark:text-gray-300">{sponsor.description}</p>
+                      <p className="text-center text-sm text-gray-600">{sponsor.description}</p>
                     </div>
                   ))}
                 </div>
@@ -278,7 +278,7 @@ export default function AITTPage() {
             <h2 className="text-3xl font-bold mb-6">Leaders of 2025 AI Tiger Trek</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-8">
               {leaders2025.map((leader, index) => (
-                <div key={index} className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md flex flex-col items-center">
+                <div key={index} className="bg-white p-6 rounded-lg shadow-md flex flex-col items-center">
                   <div className="flex-shrink-0 w-full h-5/9 mb-4">
                     <Image 
                       src={leader.image} 
@@ -290,9 +290,9 @@ export default function AITTPage() {
                   </div>
                   <div className="flex-grow flex flex-col items-center">
                     <h3 className="text-xl font-semibold">{leader.name}</h3>
-                    <p className="text-gray-600 dark:text-gray-400">{leader.role}</p>
-                    <p className="text-gray-500 dark:text-gray-300">{leader.description}</p>
-                    <a href={leader.linkedin} className="text-blue-500 dark:text-blue-400 mt-2 block">LinkedIn</a>
+                    <p className="text-gray-600">{leader.role}</p>
+                    <p className="text-gray-500">{leader.description}</p>
+                    <a href={leader.linkedin} className="text-blue-500 mt-2 block">LinkedIn</a>
                   </div>
                 </div>
               ))}
@@ -301,9 +301,9 @@ export default function AITTPage() {
         </section>
 
         {/* What is AITT Section */}
-        <section className="py-16 px-8 bg-gray-100 dark:bg-gray-800">
+        <section className="py-16 px-8 bg-gray-100">
           <div className="max-w-6xl mx-auto text-center">
-            <h2 className="text-4xl font-bold mb-6 text-blue-600 dark:text-blue-400">What is AI TigerTrek (AITT)?</h2>
+            <h2 className="text-4xl font-bold mb-6 text-blue-600">What is AI TigerTrek (AITT)?</h2>
             <p className="text-lg mb-8">
               Princeton&apos;s AI TigerTrek is a transformative experience that bridges the gap between academia and industry. 
               By connecting students with top engineers, investors, entrepreneurs, and researchers, AITT provides a unique 
@@ -317,7 +317,7 @@ export default function AITTPage() {
         </section>
 
         {/* 2023 Trek Section */}
-        <section className="bg-gray-50 dark:bg-gray-800 py-16 px-8">
+        <section className="bg-gray-50 py-16 px-8">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">2023 AI Tiger Trek</h2>
             <p className="text-lg mb-8">
@@ -335,7 +335,7 @@ export default function AITTPage() {
               {companies.map((company, index) => (
                 <div 
                   key={index}
-                  className="bg-white dark:bg-gray-700 p-4 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow"
+                  className="bg-white p-4 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow"
                 >
                   <Image 
                     src={company.logo} 
@@ -344,7 +344,7 @@ export default function AITTPage() {
                     height={80} 
                     className="mx-auto mb-2" 
                   />
-                  <p className="text-gray-800 dark:text-gray-200">{company.name}</p>
+                  <p className="text-gray-800">{company.name}</p>
                 </div>
               ))}
             </div>
@@ -371,20 +371,27 @@ export default function AITTPage() {
                     href={speaker.website} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="block bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                    className="block bg-white p-6 rounded-lg shadow-md hover:bg-gray-100 transition-colors h-full"
                   >
-                    <div className="flex items-center space-x-4">
-                      <Image src={speaker.picture} alt={speaker.name} width={128} height={128} className="rounded-lg object-cover" />
-                      <div>
-                        <h3 className="text-xl font-semibold">{speaker.name}</h3>
-                        <p className="text-gray-600 dark:text-gray-400">{speaker.affiliation}</p>
-                        <p className="text-gray-500 dark:text-gray-300">@{speaker.name.replace(/\s+/g, '').toLowerCase()}</p>
-                        {domain && <p className="text-blue-500 dark:text-blue-400">{domain}</p>}
+                    <div className="flex flex-col h-full">
+                      <div className="flex items-start space-x-4 mb-4">
+                        <div className="flex-shrink-0">
+                          <Image 
+                            src={speaker.picture} 
+                            alt={speaker.name} 
+                            width={100} 
+                            height={100} 
+                            className="rounded-lg object-cover"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-lg font-semibold text-gray-900 truncate">{speaker.name}</h3>
+                          <p className="text-sm text-gray-600 truncate">{speaker.affiliation}</p>
+                          <p className="text-sm text-gray-500 truncate">@{speaker.name.replace(/\s+/g, '').toLowerCase()}</p>
+                          {domain && <p className="text-sm text-blue-500 truncate">{domain}</p>}
+                        </div>
                       </div>
                     </div>
-                    <p className="mt-4 text-gray-700 dark:text-gray-300">
-                      {/* Add a brief description or quote from the speaker here */}
-                    </p>
                   </a>
                 );
               })}
@@ -393,14 +400,14 @@ export default function AITTPage() {
               <button 
                 onClick={handlePrevPage} 
                 disabled={currentPage === 0} 
-                className="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg disabled:opacity-50 transition-colors"
+                className="bg-gray-300 text-gray-800 px-4 py-2 rounded-lg disabled:opacity-50 transition-colors"
               >
                 Previous
               </button>
               <button 
                 onClick={handleNextPage} 
                 disabled={(currentPage + 1) * speakersPerPage >= speakers.length} 
-                className="bg-gray-300 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg disabled:opacity-50 transition-colors"
+                className="bg-gray-300 text-gray-800 px-4 py-2 rounded-lg disabled:opacity-50 transition-colors"
               >
                 Next
               </button>
@@ -409,15 +416,15 @@ export default function AITTPage() {
         </section>
 
         {/* Photo Gallery Section */}
-        <section className="bg-gray-50 dark:bg-gray-800 py-16 px-8">
+        <section className="bg-gray-50 py-16 px-8">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">AITT 2024 Pictures</h2>
             <p className="text-lg mb-8">Below are highlights from the AITT 2024 trip!</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {galleryImages.map((image, index) => (
-                <div key={index} className="bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-md">
+                <div key={index} className="bg-white rounded-lg overflow-hidden shadow-md">
                   <Image src={image.src} alt={image.alt} className="w-full h-auto" width={300} height={200} />
-                  <p className="p-2 text-center text-gray-600 dark:text-gray-300">{image.alt}</p>
+                  <p className="p-2 text-center text-gray-600">{image.alt}</p>
                 </div>
               ))}
             </div>
