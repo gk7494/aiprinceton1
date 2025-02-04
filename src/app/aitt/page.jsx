@@ -20,9 +20,10 @@ export default function AITTPage() {
     const sponsors = {
       platinum: [
         { 
-          name: "General Translation",
+          name: "General Translation, Inc.",
           logo: "/logos/generaltranslation.png",
-          description: "A pioneering company in AI-powered language translation and cross-cultural communication solutions, making global connections seamless and accessible."
+          description: "A Princeton-founded web infrastructure startup which helps developers ship their software in 100+ languages.",
+          link: "https://generaltranslation.com"
         }
       ],
       gold: [
@@ -188,117 +189,47 @@ export default function AITTPage() {
           </div>
         </section>
 
-        {/* Sponsors Section */}
+        {/* Sponsors Section (Uniform Styling) */}
         <section className="py-16 px-8 bg-gray-50">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-bold text-center mb-12">Our Sponsors</h2>
-            
-            <div className="flex flex-col md:flex-row gap-8">
-              {/* Platinum Sponsors Column */}
-              <div className="flex-1">
-                <h3 className="text-2xl font-semibold mb-6 text-center">
-                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-gray-600 to-gray-400">
-                    Platinum Sponsors
-                  </span>
-                </h3>
-                <div className="flex flex-col gap-6">
-                  {sponsors.platinum.map((sponsor, index) => (
-                    <div key={index} className="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
-                      <div className="flex items-center justify-center h-32 mb-4">
-                        <Image 
-                          src={sponsor.logo} 
-                          alt={sponsor.name} 
-                          width={200} 
-                          height={100} 
-                          className="object-contain"
-                        />
-                      </div>
-                      <p className="text-center text-sm text-gray-600">{sponsor.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                <div className="max-w-6xl mx-auto">
+                    <h2 className="text-4xl font-bold text-center mb-12">Our Sponsors</h2>
 
-              {/* Gold Sponsors Column */}
-              <div className="flex-1">
-                <h3 className="text-2xl font-semibold mb-6 text-center">
-                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-yellow-300">
-                    Gold Sponsors
-                  </span>
-                </h3>
-                <div className="flex flex-col gap-6">
-                  {sponsors.gold.map((sponsor, index) => (
-                    <div key={index} className="bg-white p-6 rounded-lg shadow-lg">
-                      <div className="flex items-center justify-center h-32 mb-4">
-                        <Image 
-                          src={sponsor.logo} 
-                          alt={sponsor.name} 
-                          width={160} 
-                          height={80} 
-                          className="object-contain"
-                        />
-                      </div>
-                      <p className="text-center text-sm text-gray-600">{sponsor.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {/* Platinum Sponsor */}
+                        {sponsors.platinum.map((sponsor, index) => (
+                            <div key={index} className="bg-white p-6 rounded-lg shadow-lg border border-gray-200 text-center">
+                                <div className="flex items-center justify-center h-32">
+                                    <Image src={sponsor.logo} alt={sponsor.name} width={200} height={100} className="object-contain" />
+                                </div>
+                                <p className="text-sm text-gray-600 mt-4">{sponsor.description}</p>
+                                <a href={sponsor.link} className="text-blue-600 mt-2 block" target="_blank" rel="noopener noreferrer">
+                                    Visit {sponsor.name}
+                                </a>
+                            </div>
+                        ))}
 
-              {/* Silver Sponsors Column */}
-              <div className="flex-1">
-                <h3 className="text-2xl font-semibold mb-6 text-center">
-                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-gray-400 to-gray-300">
-                    Silver Sponsors
-                  </span>
-                </h3>
-                <div className="flex flex-col gap-6">
-                  {sponsors.silver.map((sponsor, index) => (
-                    <div key={index} className="bg-white p-6 rounded-lg shadow-lg">
-                      <div className="flex items-center justify-center h-32 mb-4">
-                        <Image 
-                          src={sponsor.logo} 
-                          alt={sponsor.name} 
-                          width={160} 
-                          height={80} 
-                          className="object-contain"
-                        />
-                      </div>
-                      <p className="text-center text-sm text-gray-600">{sponsor.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+                        {/* Gold Sponsor */}
+                        {sponsors.gold.map((sponsor, index) => (
+                            <div key={index} className="bg-white p-6 rounded-lg shadow-lg border border-gray-200 text-center">
+                                <div className="flex items-center justify-center h-32">
+                                    <Image src={sponsor.logo} alt={sponsor.name} width={160} height={80} className="object-contain" />
+                                </div>
+                                <p className="text-sm text-gray-600 mt-4">{sponsor.description}</p>
+                            </div>
+                        ))}
 
-        {/* Leaders of 2025 AI Tiger Trek Section */}
-        <section className="py-16 px-8">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">Leaders of 2025 AI Tiger Trek</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-8">
-              {leaders2025.map((leader, index) => (
-                <div key={index} className="bg-white p-6 rounded-lg shadow-md flex flex-col items-center">
-                  <div className="flex-shrink-0 w-full h-5/9 mb-4">
-                    <Image 
-                      src={leader.image} 
-                      alt={leader.name} 
-                      width={300} 
-                      height={300} 
-                      className="object-cover w-full h-full rounded-lg" 
-                    />
-                  </div>
-                  <div className="flex-grow flex flex-col items-center">
-                    <h3 className="text-xl font-semibold">{leader.name}</h3>
-                    <p className="text-gray-600">{leader.role}</p>
-                    <p className="text-gray-500">{leader.description}</p>
-                    <a href={leader.linkedin} className="text-blue-500 mt-2 block">LinkedIn</a>
-                  </div>
+                        {/* Silver Sponsor */}
+                        {sponsors.silver.map((sponsor, index) => (
+                            <div key={index} className="bg-white p-6 rounded-lg shadow-lg border border-gray-200 text-center">
+                                <div className="flex items-center justify-center h-32">
+                                    <Image src={sponsor.logo} alt={sponsor.name} width={160} height={80} className="object-contain" />
+                                </div>
+                                <p className="text-sm text-gray-600 mt-4">{sponsor.description}</p>
+                            </div>
+                        ))}
+                    </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
+            </section>
 
         {/* What is AITT Section */}
         <section className="py-16 px-8 bg-gray-100">
