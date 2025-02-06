@@ -27,13 +27,6 @@ export default function Officers() {
       linkedin: "https://www.linkedin.com/in/isabelyijieliu/",
     },
     {
-      name: "Stefan Elez",
-      role: "Officer",
-      image: "/officers/stefan_elez-099a47a4.jpg",
-      description: "Class of 2024, Computer Science",
-      linkedin: "https://www.linkedin.com/in/stefan-elez-6a7916218/",
-    },
-    {
       name: "Ethan Caldwell",
       role: "Officer",
       image: "/officers/ethan_caldwell-eb3dd3b1.jpg",
