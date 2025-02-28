@@ -158,7 +158,8 @@ export default function Hero() {
           className="text-lg sm:text-xl md:text-2xl text-gray-300 dark:text-gray-700 max-w-2xl mx-auto leading-relaxed mb-12
             opacity-0 translate-y-4 animate-[fadeInUp_0.8s_ease-out_0.2s_forwards]"
         >
-          Advancing artificial intelligence research and education at Princeton University
+          An undergraduate-led student group at Princeton University that focuses on research 
+          and engineering developments in Artificial Intelligence.
         </p>
 
         <div
