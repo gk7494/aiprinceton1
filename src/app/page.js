@@ -47,7 +47,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <p className="text-xl text-gray-300 dark:text-gray-700 leading-relaxed">
-                AI@Princeton is an undergraduate-led student community at Princeton University that focuses on research 
+                AI@Princeton is an undergraduate-led student group at Princeton University that focuses on research 
                 and engineering developments in Artificial Intelligence.
               </p>
               <p className="text-xl text-gray-300 dark:text-gray-700 leading-relaxed">

@@ -63,7 +63,7 @@ export default function About() {
           </div>
         </div>
         <p className="text-center text-gray-300 dark:text-gray-700 mt-12">
-          AI@Princeton is an undergraduate-led student community group at Princeton University that focuses on research and engineering developments in Artificial Intelligence.
+          AI@Princeton is an undergraduate-led student group at Princeton University that focuses on research and engineering developments in Artificial Intelligence.
         </p>
       </div>
     </main>
