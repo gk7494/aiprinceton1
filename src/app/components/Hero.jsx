@@ -192,14 +192,14 @@ export default function Hero() {
         <div
           className="opacity-0 translate-y-4 animate-[fadeInUp_0.8s_ease-out_0.6s_forwards]"
         >
-          <a 
+          {/* <a 
             href="/join"
             className="inline-block px-6 py-3 sm:px-8 sm:py-4 bg-princeton-orange text-white dark:text-gray-900 rounded-full 
               hover:bg-princeton-orange-dark transition-all transform hover:scale-105
               shadow-[0_0_20px_rgba(245,128,37,0.3)]"
           >
             Join Our Community →
-          </a>
+          </a> */}
         </div>
       </div>
 

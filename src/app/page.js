@@ -45,7 +45,7 @@ export default function Home() {
         <div className="relative max-w-6xl mx-auto">
           <h2 className="text-4xl font-bold mb-12 text-white dark:text-gray-900">Who We Are</h2>
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
+            {/* <div className="space-y-6"> */}
               <p className="text-xl text-gray-300 dark:text-gray-700 leading-relaxed">
                 AI@Princeton is an undergraduate-led student group at Princeton University that focuses on research 
                 and engineering developments in Artificial Intelligence.
@@ -62,8 +62,8 @@ export default function Home() {
                 Learn more about us 
                 <span className="transform transition-transform group-hover:translate-x-1">→</span>
               </Link>
-            </div>
-            <div className="relative h-[400px] rounded-xl overflow-hidden shadow-2xl">
+            {/* </div> */}
+            {/* <div className="relative h-[400px] rounded-xl overflow-hidden shadow-2xl">
               <Image
                 src="/ai-research.jpg" // Add this image to your public folder
                 alt="AI Research at Princeton"
@@ -72,7 +72,7 @@ export default function Home() {
                 priority
               />
               <div className="absolute inset-0 bg-gradient-to-br from-princeton-orange/20 to-transparent"></div>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>

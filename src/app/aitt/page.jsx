@@ -101,6 +101,36 @@ export default function AITTPage() {
       },
     ];
 
+    const leaders2026 = [
+      {
+        name: "Aman Dutta",
+        role: "Class of 2027 \n Physics",
+        image: "/officers/aman_dutta.jpg",
+        description: "Leader of AI Tiger Trek 2026",
+        linkedin: "www.linkedin.com/in/dutta-aman",
+      },
+      {
+        name: "Grace Sun",
+        role: "Class of 2027 \n Computer Science",
+        image: "/officers/grace_sun.jpeg",
+        description: "Leader of AI Tiger Trek 2026",
+        linkedin: "https://www.linkedin.com/in/sun-grace",
+      },
+      {
+        name: "Maggie Wang",
+        role: "Class of 2026 \n Computer Science",
+        image: "/officers/maggie_wang.jpeg",
+        description: "Leader of AI Tiger Trek 2026",
+        linkedin: "https://www.linkedin.com/in/maggiewang0785",
+      },
+      {
+        name: "Shirley Yu",
+        role: "Class of 2027 \n Computer Science",
+        image: "/officers/shirley_yu.jpeg",
+        description: "Leader of AI Tiger Trek 2026",
+        linkedin: "http://www.linkedin.com/in/shirley-x-yu ",
+      },
+    ];
     const sliderSettings = {
       dots: false,
       infinite: true,
@@ -247,6 +277,72 @@ export default function AITTPage() {
           </div>
         </section>
 
+                {/* AITT 2026 Team Section */}
+                <section className="bg-gray-50 py-16 px-8">
+          <div className="max-w-6xl mx-auto text-center">
+            <h2 className="text-3xl font-bold mb-6">AITT 2026 Team</h2>
+            
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {leaders2026.map((leader, index) => (
+                <div 
+                  key={index}
+                  className="bg-white p-4 rounded-lg shadow-md text-center hover:shadow-lg transition-shadow"
+                >
+                  <div className="aspect-w-1 aspect-h-1 mb-6">
+                    <Image 
+                      src={leader.image} 
+                      alt={leader.name} 
+                      width={200} 
+                      height={200} 
+                      className="mx-auto mb-2 rounded-lg object-cover" 
+                    />
+                  </div>
+                  <h3 className="text-2xl font-semibold text-white dark:text-black mb-2">{leader.name}</h3>
+                    <p className="text-gray-500 dark:text-gray-500 mb-4 whitespace-pre-line">{leader.role}</p>
+                    <a
+                      href={leader.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-princeton-orange hover:text-princeton-orange-dark transition-colors"
+                    >
+                      LinkedIn Profile
+                    </a>
+                  {/* <p className="text-gray-800">{leader.name}</p> */}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-16 px-8 text-center">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl font-bold mb-6">Interested in AITT 2026?</h2>
+            <p className="text-lg mb-8">
+              Stay tuned for announcements about next year&apos;s AI Tiger Trek!
+            </p>
+            {/* <button className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+              Join Our Mailing List
+            </button> */}
+          </div>
+        </section>
+
+        {/* 2024 Photo Gallery Section */}
+        <section className="bg-gray-100 py-16 px-8">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl font-bold mb-6">AITT 2024 Pictures</h2>
+            <p className="text-lg mb-8">Below are highlights from the AITT 2024 trip!</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {galleryImages.map((image, index) => (
+                <div key={index} className="bg-white rounded-lg overflow-hidden shadow-md">
+                  <Image src={image.src} alt={image.alt} className="w-full h-auto" width={300} height={200} />
+                  <p className="p-2 text-center text-gray-600">{image.alt}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* 2023 Trek Section */}
         <section className="bg-gray-50 py-16 px-8">
           <div className="max-w-6xl mx-auto">
@@ -343,35 +439,6 @@ export default function AITTPage() {
                 Next
               </button>
             </div>
-          </div>
-        </section>
-
-        {/* Photo Gallery Section */}
-        <section className="bg-gray-50 py-16 px-8">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">AITT 2024 Pictures</h2>
-            <p className="text-lg mb-8">Below are highlights from the AITT 2024 trip!</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-              {galleryImages.map((image, index) => (
-                <div key={index} className="bg-white rounded-lg overflow-hidden shadow-md">
-                  <Image src={image.src} alt={image.alt} className="w-full h-auto" width={300} height={200} />
-                  <p className="p-2 text-center text-gray-600">{image.alt}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-16 px-8 text-center">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">Interested in AITT 2024?</h2>
-            <p className="text-lg mb-8">
-              Stay tuned for announcements about next year&apos;s AI Tiger Trek!
-            </p>
-            <button className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors">
-              Join Our Mailing List
-            </button>
           </div>
         </section>
       </main>

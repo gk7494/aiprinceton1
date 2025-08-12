@@ -31,7 +31,7 @@ export default function About() {
               <h2 className="text-3xl font-semibold mb-4 text-white dark:text-gray-900">Reach Out!</h2>
               <p className="text-lg text-gray-300 dark:text-gray-700">
                 If you are interested in getting in touch with the club or have any questions, please email 
-                kw6487@princeton.edu. Alternatively, use the form below.
+                kw6487@princeton.edu.
               </p>
             </section>
           </div>
@@ -55,7 +55,7 @@ export default function About() {
                 deep learning applications in physics, LangChain, etc. We plan to include all (approved) past discussions 
                 and slides in the Resources section of our website. Additionally, we plan social events and faculty Q&A 
                 sessions to cultivate our community. Recently, we collaborated with the E-Club to create an AI-focused 
-                Tiger Trek, where we flew 12 bright students out to San Francisco to meet distinguished engineers, 
+                Tiger Trek, where we flew twelve bright students out to San Francisco to meet distinguished engineers, 
                 investors, entrepreneurs, and scientists that work in AI like Fei-Fei Li, Nat Friedman, folks at OpenAI, 
                 Anthropic, LangChain, Nuro, and much more!
               </p>
