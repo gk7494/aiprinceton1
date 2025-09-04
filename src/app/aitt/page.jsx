@@ -139,7 +139,7 @@ export default function AITTPage() {
         role: "Class of 2027 \n Computer Science",
         image: "/officers/shirley_yu.jpeg",
         description: "Leader of AI Tiger Trek 2026",
-        linkedin: "http://www.linkedin.com/in/shirley-x-yu ",
+        linkedin: "http://www.linkedin.com/in/shirley-x-yu",
       },
     ];
     const sliderSettings = {
