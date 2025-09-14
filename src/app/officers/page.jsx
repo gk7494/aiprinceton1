@@ -21,7 +21,7 @@ export default function Officers() {
     },
     {
       name: "Aman Dutta",
-      role: "Treasurer and <br/> AI TigerTrek Director",
+      role: "Treasurer and AI TigerTrek Director",
       image: "/officers/aman_dutta.jpg",
       description: "Class of 2027, Physics",
       linkedin: "https://www.linkedin.com/in/dutta-aman/",
@@ -51,7 +51,7 @@ export default function Officers() {
       name: "Tenzing Sherpa",
       role: "Media Chair",
       image: "/officers/Tenzing.jpg",
-      description: "Class of 2026, Computer Science",
+      description: "Class of 2027, Computer Science",
       linkedin: "",
     },
     {
@@ -187,7 +187,7 @@ export default function Officers() {
                       />
                     </div>
                     <h3 className="text-2xl font-semibold text-white dark:text-black mb-2">{officer.name}</h3>
-                    <h4 className="text-xl text-gray-300 dark:text-gray-600 mb-3" dangerouslySetInnerHTML={{ __html: officer.role }}></h4>
+                    <h4 className="text-xl text-gray-300 dark:text-gray-600 mb-3">{officer.role}</h4>
                     <p className="text-gray-500 dark:text-gray-400 mb-4">{officer.description}</p>
                     {/* <a
                       href={officer.linkedin}
