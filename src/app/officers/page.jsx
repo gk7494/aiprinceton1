@@ -118,7 +118,7 @@ export default function Officers() {
     {
       name: "Michael Tang",
       role: "Vice President",
-      image: "/officers/micheal.jpg",
+      image: "/officers/michael.jpg",
       description: "Class of 2023, Computer Science",
       linkedin: "https://www.linkedin.com/in/michael-w-tang/",
     },

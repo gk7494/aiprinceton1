@@ -5,6 +5,13 @@ import Hero from './components/Hero';
 export default function Home() {
   const newsItems = [
     {
+      title: "Fall 2025 Welcome Event!",
+      date: "Friday, September 19, 2025",
+      preview: "Meet fellow students, learn more about our upcoming initiatives, and just hang out with the AI@P community.",
+      author: "📍 Frist Campus Center, Room 330\nAI@Princeton Team",
+      slug: "club-meeting"
+    },
+    {
       title: "AI@Princeton Launches New Research Initiative",
       date: "March 2024",
       preview: "Exploring the frontiers of artificial intelligence with our new undergraduate research program.",
@@ -18,7 +25,6 @@ export default function Home() {
       author: "Events Committee",
       slug: "speaker-series"
     }
-    // Add more news items as needed
   ];
 
   return (
@@ -138,7 +144,7 @@ export default function Home() {
       {/* Latest Updates Section */}
       <section className="relative py-24 px-6">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl font-bold mb-12 text-white dark:text-gray-900">Latest Updates</h2>
+          <h2 className="text-4xl font-bold mb-12 text-white dark:text-gray-900">Updates</h2>
           <div className="grid gap-8">
             {newsItems.map((item, index) => (
               <article 
@@ -155,17 +161,17 @@ export default function Home() {
                     <span className="text-princeton-orange px-4 py-1 rounded-full 
                       bg-princeton-orange/10 text-sm whitespace-nowrap">{item.date}</span>
                   </div>
-                  <p className="text-gray-300 dark:text-gray-700 mb-6 text-lg">{item.preview}</p>
+                  <p className="text-gray-300 dark:text-gray-700 mb-6 text-lg whitespace-pre-line">{item.preview}</p>
                   <div className="flex justify-between items-center">
-                    <span className="text-gray-400 dark:text-gray-600">{item.author}</span>
-                    <Link 
+                    <span className="text-gray-400 dark:text-gray-600 whitespace-pre-line">{item.author}</span>
+                    {/* <Link 
                       href={`/news/${item.slug}`}
                       className="text-princeton-orange hover:text-princeton-orange-dark
                         flex items-center gap-2 group/link"
                     >
                       Read Full 
                       <span className="transform transition-transform group-hover/link:translate-x-1">→</span>
-                    </Link>
+                    </Link> */}
                   </div>
                 </div>
               </article>
