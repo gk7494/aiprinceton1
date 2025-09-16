@@ -8,7 +8,7 @@ export default function Home() {
       title: "Fall 2025 Welcome Event!",
       date: "Friday, September 19, 2025",
       preview: "Meet fellow students, learn more about our upcoming initiatives, and just hang out with the AI@P community.",
-      author: "📍 Frist Campus Center, Room 330\nAI@Princeton Team",
+      author: "📍 Frist MPR B\nAI@Princeton Team",
       slug: "club-meeting"
     },
     {
