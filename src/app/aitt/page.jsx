@@ -285,6 +285,17 @@ export default function AITTPage() {
               Our mission is to inspire and equip the next generation of leaders in AI by offering unparalleled access to 
               insights and mentorship from the field&apos;s most influential figures.
             </p>
+            <p className="text-lg mb-8">
+              Interested in AITT 2026? Apply by October 17, 2025!
+            </p>
+            <a 
+              href="https://forms.gle/PjyaYMNuMXBsV7p18"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Apply Now
+            </a>
           </div>
         </section>
 
@@ -305,7 +316,7 @@ export default function AITTPage() {
         </section>
 
         {/* 2024 Photo Gallery Section */}
-        <section className="py-16 px-8">
+        <section className="bg-gray-100 py-16 px-8">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">AITT 2024 Pictures</h2>
             <p className="text-lg mb-8">Below are highlights from the AITT 2024 trip!</p>
@@ -321,7 +332,7 @@ export default function AITTPage() {
         </section>
 
         {/* 2023 Trek Section */}
-        <section className="bg-gray-50 py-16 px-8">
+        <section className="py-16 px-8">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">2023 AI Tiger Trek</h2>
             <p className="text-lg mb-8">
@@ -461,11 +472,17 @@ export default function AITTPage() {
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">Interested in AITT 2026?</h2>
             <p className="text-lg mb-8">
-              Stay tuned for announcements about next year&apos;s AI Tiger Trek!
+              Applications are due October 17, 2025!
+              {/* Stay tuned for announcements about next year&apos;s AI Tiger Trek! */}
             </p>
-            {/* <button className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors">
-              Join Our Mailing List
-            </button> */}
+            <a 
+              href="https://forms.gle/PjyaYMNuMXBsV7p18"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Apply Now
+            </a>
           </div>
         </section>
       </main>
