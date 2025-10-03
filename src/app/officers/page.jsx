@@ -112,16 +112,32 @@ export default function Officers() {
       name: "Alex Zhang",
       role: "President",
       image: "/officers/alexzhang.jpg",
-      description: "Class of 2023, Computer Science",
+      description: "Class of 2024, Computer Science",
       linkedin: "https://www.linkedin.com/in/alexzhang13/",
     },
     {
       name: "Michael Tang",
       role: "Vice President",
-      image: "/officers/michael.jpg",
-      description: "Class of 2023, Computer Science",
+      image: "/officers/michael_tang-0799aaf7.jpg",
+      description: "Class of 2024, Computer Science",
       linkedin: "https://www.linkedin.com/in/michael-w-tang/",
     },
+    {
+      name: "Jiatong Yu",
+      role: "Founder",
+      image: "/officers/jiatong_yu-f99320be.jpg",
+      description: "Class of 2024, Computer Science",
+      linkedin: "https://www.linkedin.com/in/jiatong-yu",
+    },
+    {
+      name: "Evan Dogariu",
+      role: "Founder",
+      image: "/officers/evan_dogariu.jpg",
+      description: "Class of 2024, Computer Science",
+      linkedin: "https://www.linkedin.com/in/evandogariu",
+    },
+    
+
   ];
 
   return (
@@ -331,13 +347,14 @@ export default function Officers() {
                   <div className="absolute inset-0 bg-gradient-to-br from-princeton-orange/0 to-princeton-orange/5 
                     opacity-0 group-hover:opacity-100 transition-opacity"></div>
                   <div className="relative z-10">
-                    <div className="aspect-w-1 aspect-h-1 mb-6">
+
+                    <div className="aspect-square mb-6">
                       <Image
                         src={officer.image}
                         alt={officer.name}
                         width={400}
                         height={400}
-                        className="w-full h-full object-cover rounded-lg"
+                        className="w-full h-full object-cover object-top rounded-lg"
                       />
                     </div>
                     <h3 className="text-2xl font-semibold text-white dark:text-black mb-2">{officer.name}</h3>
