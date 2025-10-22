@@ -285,7 +285,7 @@ export default function AITTPage() {
               Our mission is to inspire and equip the next generation of leaders in AI by offering unparalleled access to 
               insights and mentorship from the field&apos;s most influential figures.
             </p>
-            <p className="text-lg mb-8">
+            {/* <p className="text-lg mb-8">
               Interested in AITT 2026? Apply by October 17, 2025!
             </p>
             <a 
@@ -295,7 +295,7 @@ export default function AITTPage() {
               className="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors"
             >
               Apply Now
-            </a>
+            </a> */}
           </div>
         </section>
 
@@ -470,21 +470,22 @@ export default function AITTPage() {
         {/* CTA Section */}
         <section className="py-16 px-8 text-center">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold mb-6">Interested in AITT 2026?</h2>
+            <h2 className="text-3xl font-bold mb-6">Interested in AITT?</h2>
             <p className="text-lg mb-8">
-              Applications are due October 17, 2025!
-              {/* Stay tuned for announcements about next year&apos;s AI Tiger Trek! */}
+              {/* Applications are due October 17, 2025! */}
+              Stay tuned for announcements about next year&apos;s AI Tiger Trek!
             </p>
-            <a 
+            {/* <a 
               href="https://forms.gle/PjyaYMNuMXBsV7p18"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors"
             >
               Apply Now
-            </a>
+            </a> */}
           </div>
         </section>
+        
       </main>
     );
 }
