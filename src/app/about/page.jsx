@@ -14,6 +14,9 @@ export default function About() {
                 and engineering developments in Artificial Intelligence. Our aim is to create a place to expose Princeton 
                 undergrads to the fast growing field of AI in an accessible way outside of the classroom.
               </p>
+              <p className="text-lg text-gray-300 dark:text-gray-700 mt-4">
+                This organization is open to all Princeton University students interested in supporting our organization's mission, regardless of identity, such as race, sex, ethnicity, national origin, or other protected characteristics.
+              </p>
             </section>
 
             <section className="bg-white/5 dark:bg-white/80 backdrop-blur-sm rounded-xl p-8 

@@ -60,6 +60,9 @@ export default function Home() {
                 Our aim is to create a place to expose Princeton undergrads to the fast growing field of AI in an 
                 accessible way outside of the classroom.
               </p>
+              <p className="text-xl text-gray-300 dark:text-gray-700 leading-relaxed">
+                This organization is open to all Princeton University students interested in supporting our organization's mission, regardless of identity, such as race, sex, ethnicity, national origin, or other protected characteristics.
+              </p>
               <Link 
                 href="/about" 
                 className="inline-flex items-center gap-2 mt-6 text-princeton-orange hover:text-princeton-orange-dark
