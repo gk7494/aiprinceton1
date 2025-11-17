@@ -15,7 +15,7 @@ export default function About() {
                 undergrads to the fast growing field of AI in an accessible way outside of the classroom.
               </p>
               <p className="text-lg text-gray-300 dark:text-gray-700 mt-4">
-                This organization is open to all Princeton University students interested in supporting our organization's mission, regardless of identity, such as race, sex, ethnicity, national origin, or other protected characteristics.
+                This organization is open to all Princeton University students interested in supporting our organization&apos;s mission, regardless of identity, such as race, sex, ethnicity, national origin, or other protected characteristics.
               </p>
             </section>
 

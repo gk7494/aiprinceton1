@@ -61,7 +61,7 @@ export default function Home() {
                 accessible way outside of the classroom.
               </p>
               <p className="text-xl text-gray-300 dark:text-gray-700 leading-relaxed">
-                This organization is open to all Princeton University students interested in supporting our organization's mission, regardless of identity, such as race, sex, ethnicity, national origin, or other protected characteristics.
+                This organization is open to all Princeton University students interested in supporting our organization&apos;s mission, regardless of identity, such as race, sex, ethnicity, national origin, or other protected characteristics.
               </p>
               <Link 
                 href="/about" 
