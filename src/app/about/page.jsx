@@ -34,7 +34,7 @@ export default function About() {
               <h2 className="text-3xl font-semibold mb-4 text-white dark:text-gray-900">Reach Out!</h2>
               <p className="text-lg text-gray-300 dark:text-gray-700">
                 If you are interested in getting in touch with the club or have any questions, please email 
-                kw6487@princeton.edu.
+                shirley.yu@princeton.edu and mihikatiwari@princeton.edu.
               </p>
             </section>
           </div>
